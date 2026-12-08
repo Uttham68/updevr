@@ -10,13 +10,29 @@
 
   <!-- Favicon / Tab Logo -->
   <link rel="icon" href="up.dev.png" type="image/png" />
+  <link rel="apple-touch-icon" href="up.dev.png" />
+  <link rel="canonical" href="https://updevr.netlify.app/" />
+  <meta name="theme-color" content="#06080f" />
 
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://updevr.netlify.app/" />
   <meta property="og:title" content="Uttham Porandla — Full-Stack & AI/Data Science Engineer" />
   <meta property="og:description"
     content="Shipping live serverless platforms, on-device AI inference engines, and scalable RESTful architectures." />
-  <meta property="og:image" content="up.dev.png" />
+  <meta property="og:image" content="https://updevr.netlify.app/up.dev.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Uttham Porandla — Full-Stack & AI/Data Science Engineer" />
+  <meta name="twitter:description"
+    content="Shipping live serverless platforms, on-device AI inference engines, and scalable RESTful architectures." />
+  <meta name="twitter:image" content="https://updevr.netlify.app/up.dev.png" />
+
+  <!-- Performance Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -31,8 +47,10 @@
 
 <body>
 
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <!-- PAGE LOADER -->
-  <div id="page-loader">
+  <div id="page-loader" aria-hidden="true">
     <div class="loader-text">UP.dev</div>
     <div class="loader-bar-wrap">
       <div class="loader-bar"></div>
@@ -40,19 +58,19 @@
   </div>
 
   <!-- PROGRESS BAR -->
-  <div id="progress-container">
+  <div id="progress-container" aria-hidden="true">
     <div id="progress-bar"></div>
   </div>
 
   <!-- BACK TO TOP -->
-  <button id="backToTop" title="Go to top"><i class="bi bi-arrow-up"></i></button>
+  <button id="backToTop" type="button" title="Go to top" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
 
   <!-- CURSOR -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
   <!-- MOBILE DRAWER -->
-  <div id="mobile-nav">
+  <div id="mobile-nav" aria-label="Mobile navigation">
     <ul>
       <li><a href="#about" onclick="closeMobileNav()">About</a></li>
       <li><a href="#skills" onclick="closeMobileNav()">Skills</a></li>
@@ -70,7 +88,7 @@
   </div>
 
   <!-- NAVBAR -->
-  <nav id="navbar">
+  <nav id="navbar" aria-label="Primary navigation">
     <div class="container">
       <div class="d-flex align-items-center justify-content-between">
         <a href="index.html" class="nav-logo">Uttham<span class="dot">.dev</span></a>
@@ -78,22 +96,24 @@
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#experience">Experience & Education</a></li>
+          <li><a href="#experience">Experience &amp; Education</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
         <div class="d-flex align-items-center gap-3">
-          <a href="#contact" class="nav-cta d-none d-md-inline-flex">Get In Touch</a>
-          <div class="hamburger d-flex d-md-none" id="hamburger" onclick="toggleMobileNav()">
+          <a href="#contact" class="nav-cta d-none d-lg-inline-flex">Get In Touch</a>
+          <button type="button" class="hamburger d-flex d-lg-none" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
             <span></span><span></span><span></span>
-          </div>
+          </button>
         </div>
       </div>
     </div>
   </nav>
 
+  <main id="main-content">
+
   <!-- ==================== HERO ==================== -->
   <section id="hero">
-    <canvas id="heroCanvas" class="hero-canvas"></canvas>
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-bg-grid"></div>
     <div class="hero-blob blob1"></div>
     <div class="hero-blob blob2"></div>
@@ -179,7 +199,7 @@
         <!-- Mobile Bento Quick Stats Grid (2x2) -->
         <div class="mobile-bento-grid">
           <div class="mobile-bento-card">
-            <div class="bento-val text-gradient">8.45</div>
+            <div class="bento-val text-gradient">8.47/10</div>
             <div class="bento-label">B.Tech CGPA (AI/DS)</div>
           </div>
           <div class="mobile-bento-card">
@@ -198,21 +218,21 @@
 
         <!-- Mobile Action Buttons -->
         <div class="mobile-hero-actions">
-          <a href="#projects" class="mobile-btn-primary">Explore Featured Projects <i class="bi bi-arrow-right"></i></a>
+          <a href="#projects" class="mobile-btn-primary">Explore Featured Projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
           <div class="mobile-hero-sub-actions">
-            <a href="#contact" class="mobile-btn-ghost"><i class="bi bi-send-fill"></i> Get in Touch</a>
-            <a href="https://github.com/Uttham68" target="_blank" class="mobile-icon-btn" title="GitHub"><i
-                class="bi bi-github"></i></a>
-            <a href="https://linkedin.com/in/uttham-porandla" target="_blank" class="mobile-icon-btn"
-              title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#contact" class="mobile-btn-ghost"><i class="bi bi-send-fill" aria-hidden="true"></i> Get in Touch</a>
+            <a href="https://github.com/Uttham68" target="_blank" rel="noopener noreferrer" class="mobile-icon-btn" title="GitHub" aria-label="GitHub profile"><i
+                class="bi bi-github" aria-hidden="true"></i></a>
+            <a href="https://linkedin.com/in/utthamporandla" target="_blank" rel="noopener noreferrer" class="mobile-icon-btn"
+              title="LinkedIn" aria-label="LinkedIn profile"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
         </div>
 
         <!-- Mobile Scroll For More Indicator -->
-        <div class="mobile-scroll-cue">
+        <a href="#stats" class="mobile-scroll-cue" aria-label="Scroll to statistics">
           <span class="mobile-scroll-text">Scroll for more</span>
-          <div class="mobile-scroll-chevron"><i class="bi bi-chevron-double-down"></i></div>
-        </div>
+          <div class="mobile-scroll-chevron"><i class="bi bi-chevron-double-down" aria-hidden="true"></i></div>
+        </a>
 
       </div>
 
@@ -225,31 +245,31 @@
   </section>
 
   <!-- ==================== STATS ==================== -->
-  <div class="stats-strip">
+  <div class="stats-strip" id="stats">
     <div class="container">
       <div class="d-flex flex-wrap align-items-center justify-content-center">
         <div class="stat-item spotlight-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare
           data-tilt-max-glare="0.2">
-          <div class="stat-num" data-target="8.45" data-suffix="/10" data-decimals="2">0</div>
+          <div class="stat-num" data-target="8.47" data-suffix="/10" data-decimals="2">8.47/10</div>
           <div class="stat-label">B.Tech CSE (AI/DS) CGPA</div>
         </div>
         <div class="stat-divider d-none d-sm-block" style="height:50px;"></div>
         <div class="stat-item spotlight-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare
           data-tilt-max-glare="0.2">
-          <div class="stat-num" data-target="5" data-suffix="+">0+</div>
+          <div class="stat-num" data-target="5" data-suffix="+">5+</div>
           <div class="stat-label">Live Production Systems</div>
         </div>
         <div class="stat-divider d-none d-sm-block" style="height:50px;"></div>
         <div class="stat-item spotlight-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare
           data-tilt-max-glare="0.2">
-          <div class="stat-num" data-target="15" data-suffix="+">0+</div>
-          <div class="stat-label">Core Tech & AI Frameworks</div>
+          <div class="stat-num" data-target="15" data-suffix="+">15+</div>
+          <div class="stat-label">Core Tech &amp; AI Frameworks</div>
         </div>
         <div class="stat-divider d-none d-sm-block" style="height:50px;"></div>
         <div class="stat-item spotlight-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare
           data-tilt-max-glare="0.2">
-          <div class="stat-num" data-target="100" data-suffix="%">0%</div>
-          <div class="stat-label">Client & Project Delivery</div>
+          <div class="stat-num" data-target="100" data-suffix="%">100%</div>
+          <div class="stat-label">Client &amp; Project Delivery</div>
         </div>
       </div>
     </div>
@@ -271,14 +291,33 @@
           <div class="about-avatar">
             <div class="avatar-box border-beam-card spotlight-card" data-tilt data-tilt-max="6" data-tilt-speed="400"
               data-tilt-glare data-tilt-max-glare="0.12">
-              <img src="profile.jpg" alt="Uttham Porandla - Software Engineer" class="avatar-img" />
+              <img src="./profile.jpg" alt="Uttham Porandla - Software Engineer" class="avatar-img" loading="eager"
+                decoding="async"
+                onerror="this.closest('.avatar-box')?.classList.add('img-fallback'); this.style.display='none';" />
+              <div class="avatar-fallback" aria-hidden="true">
+                <svg class="avatar-fallback-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="upGrad" x1="16" y1="16" x2="144" y2="144" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ff6b35" />
+                      <stop offset="100%" stop-color="#ffd166" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="6" y="6" width="148" height="148" rx="34" fill="#0b0f1a" stroke="url(#upGrad)"
+                    stroke-width="2" stroke-opacity="0.7" />
+                  <path d="M40 48V88C40 103 50 113 65 113C80 113 90 103 90 88V48" stroke="url(#upGrad)"
+                    stroke-width="9" stroke-linecap="round" />
+                  <path d="M98 112V48H116C127 48 134 55 134 65C134 75 127 82 116 82H98" stroke="#eef0f8"
+                    stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="avatar-fallback-sub">Full-Stack &amp; AI/DS</span>
+              </div>
               <div class="avatar-glow"></div>
               <div class="avatar-code-tag">&lt;uttham.dev /&gt;</div>
             </div>
             <div class="avatar-frame1"></div>
             <div class="avatar-frame2"></div>
             <div class="avatar-chip chip-tl">
-              <span class="big">8.45</span>
+              <span class="big">8.47/10</span>
               B.Tech CGPA
             </div>
             <div class="avatar-chip chip-br">
@@ -312,9 +351,9 @@
             <div class="tech-item"><span class="tech-dot" style="background:#61dafb;"></span>React.js</div>
             <div class="tech-item"><span class="tech-dot" style="background:#68a063;"></span>Node.js</div>
             <div class="tech-item"><span class="tech-dot" style="background:#f38020;"></span>Cloudflare Workers</div>
-            <div class="tech-item"><span class="tech-dot" style="background:#ff6b35;"></span>FastAPI / Flask</div>
-            <div class="tech-item"><span class="tech-dot" style="background:#4cc9f0;"></span>scikit-learn & AI</div>
-            <div class="tech-item"><span class="tech-dot" style="background:#47a248;"></span>MongoDB & SQL</div>
+            <div class="tech-item"><span class="tech-dot" style="background:#ff6b35;"></span>FastAPI &amp; LangChain</div>
+            <div class="tech-item"><span class="tech-dot" style="background:#4cc9f0;"></span>RAG · FAISS · OpenCV</div>
+            <div class="tech-item"><span class="tech-dot" style="background:#47a248;"></span>MySQL &amp; MongoDB</div>
           </div>
         </div>
       </div>
@@ -358,9 +397,9 @@
           <div class="skill-card spotlight-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
             data-tilt-max-glare="0.15">
             <div class="skill-icon-wrap" style="background:rgba(97,218,251,0.1); color:#61dafb;"><i
-                class="bi bi-layers-half"></i></div>
-            <div class="skill-title">Frameworks & Libraries</div>
-            <p class="skill-desc">Node.js, React.js, FastAPI, Flask, Capacitor, Express.js, Bootstrap 5, Tailwind CSS
+                class="bi bi-layers-half" aria-hidden="true"></i></div>
+            <div class="skill-title">Frameworks &amp; Mobile</div>
+            <p class="skill-desc">React.js, Node.js, FastAPI, Flask, Express.js, Capacitor, Tailwind CSS, Bootstrap 5
             </p>
             <div class="skill-level">
               <div class="skill-level-bar" data-width="92"></div>
@@ -371,10 +410,10 @@
           <div class="skill-card spotlight-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
             data-tilt-max-glare="0.15">
             <div class="skill-icon-wrap" style="background:rgba(243,128,32,0.1); color:#f38020;"><i
-                class="bi bi-cloud-check"></i></div>
-            <div class="skill-title">Cloud & DevOps</div>
-            <p class="skill-desc">Cloudflare Workers, Render, MongoDB, Git, GitHub, CI/CD Pipelines, REST API Design,
-              AWS</p>
+                class="bi bi-cloud-check" aria-hidden="true"></i></div>
+            <div class="skill-title">Databases, Cloud &amp; DevOps</div>
+            <p class="skill-desc">Cloudflare Workers, Render, AWS, MongoDB, MySQL, Linux, Git, GitHub, CI/CD, REST
+              APIs</p>
             <div class="skill-level">
               <div class="skill-level-bar" data-width="90"></div>
             </div>
@@ -384,12 +423,13 @@
           <div class="skill-card spotlight-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
             data-tilt-max-glare="0.15">
             <div class="skill-icon-wrap" style="background:rgba(76,201,240,0.1); color:var(--blue);"><i
-                class="bi bi-cpu"></i></div>
-            <div class="skill-title">AI / ML & Data Science</div>
-            <p class="skill-desc">NumPy, Pandas, scikit-learn, On-Device AI Inference, Generative AI, Data Visualization
+                class="bi bi-cpu" aria-hidden="true"></i></div>
+            <div class="skill-title">AI / ML &amp; Data Science</div>
+            <p class="skill-desc">LangChain, RAG, FAISS, XGBoost, OpenCV, Hugging Face Transformers, scikit-learn,
+              Pandas, NumPy, On-Device AI
             </p>
             <div class="skill-level">
-              <div class="skill-level-bar" data-width="88"></div>
+              <div class="skill-level-bar" data-width="90"></div>
             </div>
           </div>
         </div>
@@ -397,7 +437,7 @@
           <div class="skill-card spotlight-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
             data-tilt-max-glare="0.15">
             <div class="skill-icon-wrap" style="background:rgba(121,82,179,0.1); color:#a37fe0;"><i
-                class="bi bi-diagram-3"></i></div>
+                class="bi bi-diagram-3" aria-hidden="true"></i></div>
             <div class="skill-title">CS Fundamentals</div>
             <p class="skill-desc">DSA, Object-Oriented Programming, System Design, DBMS, OS, Computer Networks</p>
             <div class="skill-level">
@@ -409,11 +449,16 @@
           <div class="skill-card spotlight-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
             data-tilt-max-glare="0.15">
             <div class="skill-icon-wrap" style="background:rgba(152,224,110,0.1); color:#98e06e;"><i
-                class="bi bi-tools"></i></div>
-            <div class="skill-title">Tools & Analytics</div>
-            <p class="skill-desc">Google Analytics, Google Tag Manager, Google Search Console, Antigravity, Claude</p>
+                class="bi bi-tools" aria-hidden="true"></i></div>
+            <div class="skill-title">Analytics &amp; Dev Workflows</div>
+            <div class="skill-subgroups">
+              <div><span class="skill-group-label">Analytics &amp; SEO:</span> Google Analytics, Google Tag Manager,
+                Google Search Console</div>
+              <div><span class="skill-group-label">AI &amp; Dev:</span> OpenAI API, Prompt Engineering, Linux CLI,
+                Claude, Antigravity</div>
+            </div>
             <div class="skill-level">
-              <div class="skill-level-bar" data-width="86"></div>
+              <div class="skill-level-bar" data-width="88"></div>
             </div>
           </div>
         </div>
@@ -438,21 +483,21 @@
           <h2 class="section-h">Featured Projects</h2>
           <div class="rule" style="margin-bottom:0;"></div>
         </div>
-        <a href="https://github.com/Uttham68" target="_blank" class="btn-ghost" style="white-space:nowrap;">View All on
-          GitHub <i class="bi bi-arrow-right"></i></a>
+        <a href="https://github.com/Uttham68" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="white-space:nowrap;">View All on
+          GitHub <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
       </div>
 
       <div class="filter-wrap sr">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="fullstack">Full-Stack & Cloud</button>
-        <button class="filter-btn" data-filter="ai">AI / ML</button>
-        <button class="filter-btn" data-filter="frontend">Frontend & Mobile</button>
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack &amp; Cloud</button>
+        <button type="button" class="filter-btn" data-filter="ai">AI / ML</button>
+        <button type="button" class="filter-btn" data-filter="frontend">Frontend &amp; Mobile</button>
       </div>
 
       <div class="project-grid">
         <!-- Project 1: January Delight Food Truck (Featured Platform) -->
         <div class="project-card featured sr sr-delay-1 spotlight-card border-beam-card" data-tech="fullstack"
-          data-project-id="saas" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.12"
+          data-project-id="januarydelight" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.12"
           data-tilt-speed="400">
           <div class="proj-thumb">
             <div class="proj-browser-bar">
@@ -461,15 +506,15 @@
                 <span class="proj-browser-dot" style="background:#febc2e;"></span>
                 <span class="proj-browser-dot" style="background:#28c840;"></span>
                 <span class="proj-browser-url"><i class="bi bi-lock-fill"
-                    style="font-size:0.55rem; margin-right:4px;"></i>januarydelight.com</span>
+                    style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>januarydelight.com</span>
               </div>
               <span class="badge"
                 style="background:rgba(255,107,53,0.2); color:#ff6b35; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(255,107,53,0.3);">LIVE
                 PRODUCTION</span>
             </div>
             <div class="proj-thumb-inner">
-              <img src="preview_januarydelight.jpg" alt="January Delight Live Ordering Platform"
-                class="proj-preview-img" loading="lazy" />
+              <img src="./preview_januarydelight.jpg" alt="January Delight Live Ordering Platform"
+                class="proj-preview-img" loading="eager" decoding="async" />
               <div class="proj-overlay-glow"></div>
             </div>
             <div class="proj-chip">
@@ -486,17 +531,17 @@
               <span class="proj-tag">REST APIs</span>
               <span class="proj-tag">Vanilla JS</span>
             </div>
-            <div class="proj-title">January Delight — Serverless Ordering & Real-Time Sync Platform</div>
+            <div class="proj-title">January Delight — Serverless Ordering &amp; Real-Time Sync Platform</div>
             <p class="proj-desc">Architected a serverless ordering platform using Node.js on Cloudflare Workers and
               RESTful APIs that maintained 99.9% uptime to process real-time customer orders with high availability.
               Constructed a real-time order pipeline with live admin panel synchronization (&lt;500ms latency) and full
               security layers.</p>
             <div class="proj-footer">
-              <a href="https://www.januarydelight.com/" target="_blank" class="proj-link">Live Platform <i
-                  class="bi bi-arrow-right"></i></a>
+              <a href="https://www.januarydelight.com/" target="_blank" rel="noopener noreferrer" class="proj-link">Live Platform <i
+                  class="bi bi-arrow-right" aria-hidden="true"></i></a>
               <div class="proj-links-right">
-                <a href="https://www.januarydelight.com/" target="_blank" class="proj-icon-btn magnetic-btn"
-                  title="Live Site"><i class="bi bi-box-arrow-up-right"></i></a>
+                <a href="https://www.januarydelight.com/" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
+                  title="Live Site" aria-label="Open January Delight live site"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
               </div>
             </div>
           </div>
@@ -504,7 +549,7 @@
 
         <!-- Project 2: Shiksha Guard (Side card) -->
         <div class="project-card side sr sr-delay-2 spotlight-card" data-tech="ai fullstack frontend"
-          data-project-id="shiksha" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.12"
+          data-project-id="shikshaguard" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.12"
           data-tilt-speed="400">
           <div class="proj-thumb">
             <div class="proj-browser-bar">
@@ -513,15 +558,15 @@
                 <span class="proj-browser-dot" style="background:#febc2e;"></span>
                 <span class="proj-browser-dot" style="background:#28c840;"></span>
                 <span class="proj-browser-url"><i class="bi bi-lock-fill"
-                    style="font-size:0.55rem; margin-right:4px;"></i>shikshaguard.onrender.com</span>
+                    style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>shikshaguard-frontend.onrender.com</span>
               </div>
               <span class="badge"
                 style="background:rgba(76,201,240,0.2); color:#4cc9f0; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(76,201,240,0.3);">AI
                 SYSTEM</span>
             </div>
             <div class="proj-thumb-inner">
-              <img src="preview_shikshaguard.jpg" alt="Shiksha Guard AI Assessment Platform" class="proj-preview-img"
-                loading="lazy" />
+              <img src="./preview_shikshaguard.jpg" alt="Shiksha Guard AI Assessment Platform" class="proj-preview-img"
+                loading="eager" decoding="async" />
               <div class="proj-overlay-glow"></div>
             </div>
             <div class="proj-chip">
@@ -541,11 +586,13 @@
               validation system under Samagra Shiksha, resulting in a live pitch to AiKosh officials. Recognized as a
               featured submission in the national India AI Innovation Challenge 2026.</p>
             <div class="proj-footer">
-              <a href="https://shikshaguard-frontend.onrender.com/" target="_blank" class="proj-link">View Live <i
-                  class="bi bi-arrow-right"></i></a>
+              <a href="https://shikshaguard-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" class="proj-link">Live Platform <i
+                  class="bi bi-arrow-right" aria-hidden="true"></i></a>
               <div class="proj-links-right">
-                <a href="https://github.com/Uttham68/ShikshaGuard" target="_blank" class="proj-icon-btn magnetic-btn"
-                  title="GitHub Repository"><i class="bi bi-github"></i></a>
+                <a href="https://shikshaguard-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
+                  title="Live Site" aria-label="Open Shiksha Guard live platform"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                <a href="https://github.com/Uttham68/ShikshaGuard" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
+                  title="GitHub Repository" aria-label="Open Shiksha Guard GitHub repository"><i class="bi bi-github" aria-hidden="true"></i></a>
               </div>
             </div>
           </div>
@@ -561,14 +608,14 @@
                 <span class="proj-browser-dot" style="background:#febc2e;"></span>
                 <span class="proj-browser-dot" style="background:#28c840;"></span>
                 <span class="proj-browser-url"><i class="bi bi-lock-fill"
-                    style="font-size:0.55rem; margin-right:4px;"></i>meecrebit.app</span>
+                    style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>meecrebit.app</span>
               </div>
               <span class="badge"
                 style="background:rgba(152,224,110,0.2); color:#98e06e; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(152,224,110,0.3);">ON-DEVICE
                 AI</span>
             </div>
             <div class="proj-thumb-inner">
-              <img src="preview_meecrebit.jpg" alt="meeCrebit Finance App" class="proj-preview-img" loading="lazy" />
+              <img src="./preview_meecrebit.jpg" alt="meeCrebit Finance App" class="proj-preview-img" loading="eager" decoding="async" />
               <div class="proj-overlay-glow"></div>
             </div>
             <div class="proj-chip">
@@ -587,18 +634,18 @@
             <p class="proj-desc">Programmed a privacy-first cross-platform mobile web app with a custom on-device AI
               inference engine for confidential financial analytics and intelligent budgeting.</p>
             <div class="proj-footer">
-              <a href="https://github.com/Uttham68/meeCrebit" target="_blank" class="proj-link">View Repository <i
-                  class="bi bi-arrow-right"></i></a>
+              <a href="https://github.com/Uttham68/meeCrebit" target="_blank" rel="noopener noreferrer" class="proj-link">View Repository <i
+                  class="bi bi-arrow-right" aria-hidden="true"></i></a>
               <div class="proj-links-right">
-                <a href="https://github.com/Uttham68/meeCrebit" target="_blank" class="proj-icon-btn magnetic-btn"
-                  title="GitHub Repository"><i class="bi bi-github"></i></a>
+                <a href="https://github.com/Uttham68/meeCrebit" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
+                  title="GitHub Repository" aria-label="Open meeCrebit GitHub repository"><i class="bi bi-github" aria-hidden="true"></i></a>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Project 4: Kinnera Images -->
-        <div class="project-card half sr sr-delay-2 spotlight-card" data-tech="frontend" data-project-id="ecommerce"
+        <div class="project-card half sr sr-delay-2 spotlight-card" data-tech="frontend" data-project-id="kinneraimages"
           data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.12" data-tilt-speed="400">
           <div class="proj-thumb" style="height:190px;">
             <div class="proj-browser-bar">
@@ -607,14 +654,14 @@
                 <span class="proj-browser-dot" style="background:#febc2e;"></span>
                 <span class="proj-browser-dot" style="background:#28c840;"></span>
                 <span class="proj-browser-url"><i class="bi bi-lock-fill"
-                    style="font-size:0.55rem; margin-right:4px;"></i>kinneraimages.netlify.app</span>
+                    style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>kinneraimages.netlify.app</span>
               </div>
               <span class="badge"
                 style="background:rgba(124,58,237,0.2); color:#a37fe0; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(124,58,237,0.3);">STUDIO</span>
             </div>
             <div class="proj-thumb-inner">
-              <img src="preview_kinneraimages.jpg" alt="Kinnera Images Studio Website" class="proj-preview-img"
-                loading="lazy" />
+              <img src="./preview_kinneraimages.jpg" alt="Kinnera Images Studio Website" class="proj-preview-img"
+                loading="eager" decoding="async" />
               <div class="proj-overlay-glow"></div>
             </div>
             <div class="proj-chip">
@@ -628,22 +675,22 @@
               <span class="proj-tag">JavaScript</span>
               <span class="proj-tag">Production</span>
             </div>
-            <div class="proj-title">Kinnera Images | AI & Photography Studio</div>
-            <p class="proj-desc">Digital presence for Warangal's premier photography & AI studio featuring dynamic
+            <div class="proj-title">Kinnera Images | AI &amp; Photography Studio</div>
+            <p class="proj-desc">Digital presence for Warangal's premier photography &amp; AI studio featuring dynamic
               portfolio showcases, mobile-first design, and optimized Core Web Vitals.</p>
             <div class="proj-footer">
-              <a href="https://kinneraimages.netlify.app/" target="_blank" class="proj-link">Live Site <i
-                  class="bi bi-arrow-right"></i></a>
+              <a href="https://kinneraimages.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-link">Live Platform <i
+                  class="bi bi-arrow-right" aria-hidden="true"></i></a>
               <div class="proj-links-right">
-                <a href="https://kinneraimages.netlify.app/" target="_blank" class="proj-icon-btn magnetic-btn"
-                  title="Live Site"><i class="bi bi-box-arrow-up-right"></i></a>
+                <a href="https://kinneraimages.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
+                  title="Live Site" aria-label="Open Kinnera Images live platform"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Project 5: BingeHub -->
-        <div class="project-card full sr sr-delay-3 spotlight-card" data-tech="frontend" data-project-id="analytics"
+        <div class="project-card full sr sr-delay-3 spotlight-card" data-tech="frontend" data-project-id="bingehub"
           data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.12" data-tilt-speed="400">
           <div class="proj-thumb" style="height:210px;">
             <div class="proj-browser-bar">
@@ -652,15 +699,15 @@
                 <span class="proj-browser-dot" style="background:#febc2e;"></span>
                 <span class="proj-browser-dot" style="background:#28c840;"></span>
                 <span class="proj-browser-url"><i class="bi bi-lock-fill"
-                    style="font-size:0.55rem; margin-right:4px;"></i>bingehubz.netlify.app</span>
+                    style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>bingehubz.netlify.app</span>
               </div>
               <span class="badge"
                 style="background:rgba(255,209,102,0.2); color:#ffd166; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(255,209,102,0.3);">WEB
                 APP</span>
             </div>
             <div class="proj-thumb-inner">
-              <img src="preview_bingehub.jpg" alt="BingeHub Anime & TV Tracker" class="proj-preview-img"
-                loading="lazy" />
+              <img src="./preview_bingehub.jpg" alt="BingeHub Anime & TV Tracker" class="proj-preview-img"
+                loading="eager" decoding="async" />
               <div class="proj-overlay-glow"></div>
             </div>
             <div class="proj-chip">
@@ -671,15 +718,15 @@
           <div class="proj-body">
             <div class="proj-tags"><span class="proj-tag">HTML5</span><span class="proj-tag">CSS3</span><span
                 class="proj-tag">JavaScript</span><span class="proj-tag">REST APIs</span></div>
-            <div class="proj-title">BingeHub | Anime & TV Tracking Web Application</div>
+            <div class="proj-title">BingeHub | Anime &amp; TV Tracking Web Application</div>
             <p class="proj-desc">Interactive tracker for television shows and anime with dynamic search, status
               filtering, responsive visual cards, and state persistence.</p>
             <div class="proj-footer">
-              <a href="https://bingehubz.netlify.app/" target="_blank" class="proj-link">Live Application <i
-                  class="bi bi-arrow-right"></i></a>
+              <a href="https://bingehubz.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-link">Live Platform <i
+                  class="bi bi-arrow-right" aria-hidden="true"></i></a>
               <div class="proj-links-right">
-                <a href="https://bingehubz.netlify.app/" target="_blank" class="proj-icon-btn magnetic-btn"
-                  title="Live Site"><i class="bi bi-box-arrow-up-right"></i></a>
+                <a href="https://bingehubz.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
+                  title="Live Site" aria-label="Open BingeHub live platform"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
               </div>
             </div>
           </div>
@@ -771,12 +818,13 @@
         <div class="col-lg-7 offset-lg-1 sr sr-right" style="transition-delay:.2s;">
           <div class="timeline">
             <div class="timeline-progress-line" id="tlProgressLine"></div>
-            <!-- Experience 1 -->
+
+            <!-- Experience 1: January Delight Food Truck -->
             <div class="tl-item">
               <div class="tl-dot"></div>
-              <div class="tl-period">January 2024 – Present</div>
+              <div class="tl-period">January 2026 – Present</div>
               <div class="tl-role">Full Stack Developer (Freelance)</div>
-              <div class="tl-company"><i class="bi bi-briefcase" style="font-size:0.8rem; margin-right:6px;"></i>January
+              <div class="tl-company"><i class="bi bi-briefcase" style="font-size:0.8rem; margin-right:6px;" aria-hidden="true"></i>January
                 Delight Food Truck · <span
                   style="color:var(--muted); font-family:var(--font-mono); font-size:0.75rem;">Node.js, Cloudflare
                   Workers, Python, Flask, REST APIs, Vanilla JS</span></div>
@@ -790,12 +838,12 @@
               </ul>
             </div>
 
-            <!-- Experience 2 -->
+            <!-- Experience 2: Forest Nation -->
             <div class="tl-item">
               <div class="tl-dot alt"></div>
               <div class="tl-period" style="color:var(--blue);">May 2026 – July 2026</div>
-              <div class="tl-role">Web Development & Digital Marketing Intern</div>
-              <div class="tl-company"><i class="bi bi-laptop" style="font-size:0.8rem; margin-right:6px;"></i>Forest
+              <div class="tl-role">Web Development &amp; Digital Marketing Intern</div>
+              <div class="tl-company"><i class="bi bi-laptop" style="font-size:0.8rem; margin-right:6px;" aria-hidden="true"></i>Forest
                 Nation · <span style="color:var(--muted); font-family:var(--font-mono); font-size:0.75rem;">HTML, CSS,
                   JavaScript, SEO, Analytics</span></div>
               <ul class="tl-points">
@@ -811,11 +859,11 @@
             <!-- Education 1 -->
             <div class="tl-item">
               <div class="tl-dot alt"></div>
-              <div class="tl-period" style="color:var(--blue);">Expected July 2026</div>
-              <div class="tl-role">B.Tech in Computer Science and Engineering (AI & Data Science)</div>
-              <div class="tl-company"><i class="bi bi-mortarboard" style="font-size:0.8rem; margin-right:6px;"></i>ICFAI
+              <div class="tl-period" style="color:var(--blue);">2023 – 2027 · Expected July 2027</div>
+              <div class="tl-role">B.Tech in Computer Science and Engineering (AI &amp; Data Science)</div>
+              <div class="tl-company"><i class="bi bi-mortarboard" style="font-size:0.8rem; margin-right:6px;" aria-hidden="true"></i>ICFAI
                 Foundation for Higher Education (IFHE), Hyderabad · <strong style="color:var(--text);">CGPA:
-                  8.45/10</strong></div>
+                  8.47/10</strong></div>
               <ul class="tl-points">
                 <li>Specialized in Artificial Intelligence, Deep Learning, Statistical Modeling, and Scalable Backend
                   Engineering.</li>
@@ -890,16 +938,16 @@
                 <div class="ci-value">porandlauttham4@gmail.com</div>
               </div>
             </a>
-            <a href="https://linkedin.com/in/utthamporandla" target="_blank" class="contact-info-item">
+            <a href="https://linkedin.com/in/utthamporandla" target="_blank" rel="noopener noreferrer" class="contact-info-item">
               <div class="ci-icon" style="background:rgba(76,201,240,0.1); color:var(--blue);"><i
-                  class="bi bi-linkedin"></i></div>
+                  class="bi bi-linkedin" aria-hidden="true"></i></div>
               <div>
                 <div class="ci-label">LinkedIn</div>
                 <div class="ci-value">linkedin.com/in/utthamporandla</div>
               </div>
             </a>
-            <a href="https://github.com/Uttham68" target="_blank" class="contact-info-item">
-              <div class="ci-icon" style="background:rgba(255,255,255,0.04); color:#ccc;"><i class="bi bi-github"></i>
+            <a href="https://github.com/Uttham68" target="_blank" rel="noopener noreferrer" class="contact-info-item">
+              <div class="ci-icon" style="background:rgba(255,255,255,0.04); color:#ccc;"><i class="bi bi-github" aria-hidden="true"></i>
               </div>
               <div>
                 <div class="ci-label">GitHub</div>
@@ -937,60 +985,65 @@
                 </h3>
               </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="fname">First Name *</label>
-                  <input type="text" id="fname" class="form-control-custom" placeholder="Your Name"
-                    autocomplete="given-name" />
-                  <div class="form-error" id="fname-error">Please enter your first name.</div>
+              <form id="contactForm" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="fname">First Name *</label>
+                    <input type="text" id="fname" name="fname" class="form-control-custom" placeholder="Your Name"
+                      autocomplete="given-name" required aria-describedby="fname-error" />
+                    <div class="form-error" id="fname-error">Please enter your first name.</div>
+                  </div>
+                  <div class="form-group">
+                    <label for="lname">Last Name</label>
+                    <input type="text" id="lname" name="lname" class="form-control-custom" placeholder="Last Name"
+                      autocomplete="family-name" />
+                  </div>
                 </div>
+
                 <div class="form-group">
-                  <label for="lname">Last Name</label>
-                  <input type="text" id="lname" class="form-control-custom" placeholder="Last Name"
-                    autocomplete="family-name" />
+                  <label for="email">Email Address *</label>
+                  <input type="email" id="email" name="email" class="form-control-custom" placeholder="name@example.com"
+                    autocomplete="email" required aria-describedby="email-error" />
+                  <div class="form-error" id="email-error">Please enter a valid email address.</div>
                 </div>
-              </div>
 
-              <div class="form-group">
-                <label for="email">Email Address *</label>
-                <input type="email" id="email" class="form-control-custom" placeholder="name@example.com"
-                  autocomplete="email" />
-                <div class="form-error" id="email-error">Please enter a valid email address.</div>
-              </div>
+                <div class="form-group">
+                  <label for="subject">Subject *</label>
+                  <select id="subject" name="subject" class="form-control-custom" required aria-describedby="subject-error">
+                    <option value="" disabled selected>Select a topic…</option>
+                    <option value="fulltime">Full-time / Software Engineering Role</option>
+                    <option value="internship">Internship Opportunity</option>
+                    <option value="freelance">Freelance / Full-Stack Project</option>
+                    <option value="collab">Technical Collaboration</option>
+                    <option value="other">General Inquiry</option>
+                  </select>
+                  <div class="form-error" id="subject-error">Please select a subject.</div>
+                </div>
 
-              <div class="form-group">
-                <label for="subject">Subject *</label>
-                <select id="subject" class="form-control-custom" style="appearance:none; cursor:pointer;">
-                  <option value="" disabled selected>Select a topic…</option>
-                  <option value="fulltime">Full-time / Software Engineering Role</option>
-                  <option value="internship">Internship Opportunity</option>
-                  <option value="freelance">Freelance / Full-Stack Project</option>
-                  <option value="collab">Technical Collaboration</option>
-                  <option value="other">General Inquiry</option>
-                </select>
-                <div class="form-error" id="subject-error">Please select a subject.</div>
-              </div>
+                <div class="form-group">
+                  <label for="message">Message *</label>
+                  <textarea id="message" name="message" class="form-control-custom" rows="5"
+                    placeholder="Tell me about your project, team, or opportunity…" maxlength="1000" required
+                    aria-describedby="message-error charCount"></textarea>
+                  <div class="char-count" id="charCount">0 / 1000</div>
+                  <div class="form-error" id="message-error">Please write a message (at least 20 characters).</div>
+                </div>
 
-              <div class="form-group">
-                <label for="message">Message *</label>
-                <textarea id="message" class="form-control-custom" rows="5"
-                  placeholder="Tell me about your project, team, or opportunity…" maxlength="1000"></textarea>
-                <div class="char-count" id="charCount">0 / 1000</div>
-                <div class="form-error" id="message-error">Please write a message (at least 20 characters).</div>
-              </div>
+                <div id="formFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
 
-              <button type="button" class="submit-btn" id="submitBtn" onclick="handleSubmit()">
-                <span class="btn-text">Send Message <i class="bi bi-send"></i></span>
-                <div class="btn-loader"></div>
-              </button>
+                <button type="submit" class="submit-btn" id="submitBtn">
+                  <span class="btn-text">Send Message <i class="bi bi-send" aria-hidden="true"></i></span>
+                  <div class="btn-loader" aria-hidden="true"></div>
+                </button>
+              </form>
             </div>
 
             <!-- Success State -->
             <div class="form-success" id="formSuccess">
-              <div class="success-icon"><i class="bi bi-check-lg"></i></div>
+              <div class="success-icon"><i class="bi bi-check-lg" aria-hidden="true"></i></div>
               <div class="success-title">Message Sent! 🎉</div>
               <p class="success-sub">Thanks for reaching out! I'll get back to you within 24 hours.</p>
-              <button onclick="resetForm()" class="btn-ghost" style="font-size:0.75rem; padding:10px 20px;">Send
+              <button type="button" onclick="resetForm()" class="btn-ghost" style="font-size:0.75rem; padding:10px 20px;">Send
                 Another</button>
             </div>
           </div>
@@ -999,33 +1052,35 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ==================== FOOTER ==================== -->
   <footer>
     <div class="container">
       <div class="footer-inner">
         <div class="footer-copy">© 2026 Uttham Porandla. All rights reserved.</div>
         <div class="footer-social">
-          <a href="https://github.com/Uttham68" target="_blank" class="social-btn" title="GitHub"><i
-              class="bi bi-github"></i></a>
-          <a href="https://linkedin.com/in/utthamporandla" target="_blank" class="social-btn" title="LinkedIn"><i
-              class="bi bi-linkedin"></i></a>
-          <a href="mailto:porandlauttham4@gmail.com" target="_blank" class="social-btn" title="Email"><i
-              class="bi bi-envelope"></i></a>
-          <a href="tel:+919390014522" target="_blank" class="social-btn" title="Phone"><i
-              class="bi bi-telephone"></i></a>
+          <a href="https://github.com/Uttham68" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub" aria-label="GitHub profile"><i
+              class="bi bi-github" aria-hidden="true"></i></a>
+          <a href="https://linkedin.com/in/utthamporandla" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn" aria-label="LinkedIn profile"><i
+              class="bi bi-linkedin" aria-hidden="true"></i></a>
+          <a href="mailto:porandlauttham4@gmail.com" class="social-btn" title="Email" aria-label="Send email to Uttham"><i
+              class="bi bi-envelope" aria-hidden="true"></i></a>
+          <a href="tel:+919390014522" class="social-btn" title="Phone" aria-label="Call Uttham"><i
+              class="bi bi-telephone" aria-hidden="true"></i></a>
         </div>
-        <div class="footer-made">Designed & built by <span>Uttham Porandla</span></div>
+        <div class="footer-made">Designed &amp; built by <span>Uttham Porandla</span></div>
       </div>
     </div>
   </footer>
 
   <!-- PROJECT MODAL -->
-  <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="modalTitle">Project Details</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <div id="modalImage" class="modal-proj-img d-flex align-items-center justify-content-center"
@@ -1034,17 +1089,16 @@
           <p class="proj-desc mb-0" id="modalDesc" style="font-size: 1rem;"></p>
         </div>
         <div class="modal-footer justify-content-start">
-          <a href="#" id="modalLiveLink" target="_blank" class="btn-fill"
-            style="padding: 10px 20px; font-size: 0.7rem;">Live Demo <i class="bi bi-box-arrow-up-right"></i></a>
-          <a href="#" id="modalRepoLink" target="_blank" class="btn-ghost"
-            style="padding: 10px 20px; font-size: 0.7rem;">View Code <i class="bi bi-github"></i></a>
+          <a href="#" id="modalLiveLink" target="_blank" rel="noopener noreferrer" class="btn-fill"
+            style="padding: 10px 20px; font-size: 0.7rem;">Live Platform <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+          <a href="#" id="modalRepoLink" target="_blank" rel="noopener noreferrer" class="btn-ghost"
+            style="padding: 10px 20px; font-size: 0.7rem;">View Repository <i class="bi bi-github" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Smooth Scroll (Lenis) & Animations (GSAP, ScrollTrigger, VanillaTilt) -->
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <!-- Animations (GSAP, ScrollTrigger, VanillaTilt) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>

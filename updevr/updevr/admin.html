@@ -250,9 +250,9 @@
             style="font-size:0.6rem; vertical-align:middle;">CMS V1</span></span>
       </div>
       <div class="d-flex align-items-center gap-2">
-        <a href="index.html" target="_blank" class="btn-ghost-dark"><i class="bi bi-box-arrow-up-right"></i> View Live
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-ghost-dark"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> View Live
           Site</a>
-        <button id="logout-btn" class="btn-ghost-dark text-danger"><i class="bi bi-box-arrow-right"></i></button>
+        <button id="logout-btn" type="button" class="btn-ghost-dark text-danger" aria-label="Logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></button>
       </div>
     </nav>
 
@@ -289,7 +289,7 @@
         <div class="modal-header" style="border-bottom:1px solid var(--border);">
           <h5 class="modal-title" style="font-family:var(--font-display); font-weight:700;" id="modalTitle">Add New
             Project</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-4">
           <form id="project-form">
@@ -494,8 +494,8 @@
               <div>${tags}</div>
             </div>
             <div class="d-flex gap-2">
-              <button class="btn-ghost-dark text-info" onclick="editProject('${proj.id}')"><i class="bi bi-pencil-fill"></i> Edit</button>
-              <button class="btn-ghost-dark text-danger" onclick="deleteProject('${proj.id}')"><i class="bi bi-trash-fill"></i></button>
+              <button type="button" class="btn-ghost-dark text-info" onclick="editProject('${proj.id}')" aria-label="Edit ${proj.title}"><i class="bi bi-pencil-fill" aria-hidden="true"></i> Edit</button>
+              <button type="button" class="btn-ghost-dark text-danger" onclick="deleteProject('${proj.id}')" aria-label="Delete ${proj.title}"><i class="bi bi-trash-fill" aria-hidden="true"></i></button>
             </div>
           </div>
         `;
