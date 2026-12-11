@@ -61,6 +61,157 @@ document.addEventListener('click', (e) => {
   }
 });
 
+// ===== SEAMLESS SECTION-BREAK SCROLL SNAP (DESKTOP LENIS) =====
+let sectionBreakStops = [];
+let snapIdleTimer = null;
+let isProgrammaticSnap = false;
+let lastWheelDir = 1;
+
+function computeSectionBreakStops() {
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const rawStops = [];
+
+  const mainIds = ['hero', 'about', 'skills', 'projects', 'experience', 'contact'];
+  mainIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const stopY = id === 'hero' ? 0 : Math.min(Math.max(0, el.offsetTop - 72), maxScroll);
+    rawStops.push(stopY);
+  });
+
+  // Add invariant natural docking stops for each stacked project card inside #projects
+  const grid = document.querySelector('.project-grid');
+  if (grid) {
+    const visibleCards = Array.from(grid.querySelectorAll('.project-card:not(.hidden)'));
+    const gridStyle = window.getComputedStyle(grid);
+    const gap = parseFloat(gridStyle.rowGap || gridStyle.gap) || 64;
+    let flowY = grid.getBoundingClientRect().top + window.scrollY;
+
+    visibleCards.forEach((card, idx) => {
+      const stickyTop = 88 + idx * 20;
+      const dockY = Math.min(Math.max(0, Math.round(flowY - stickyTop)), maxScroll);
+      if (idx > 0) rawStops.push(dockY);
+      flowY += card.offsetHeight + gap;
+    });
+  }
+
+  rawStops.sort((a, b) => a - b);
+
+  // Deduplicate stops that are closer than 120px to avoid double-snapping
+  sectionBreakStops = [];
+  rawStops.forEach(y => {
+    if (sectionBreakStops.length === 0 || Math.abs(y - sectionBreakStops[sectionBreakStops.length - 1]) >= 120) {
+      sectionBreakStops.push(Math.round(y));
+    }
+  });
+}
+
+function isSnapBlocked() {
+  if (!lenis || prefersReducedMotion || window.innerWidth <= 991) return true;
+  if (document.body.classList.contains('modal-open')) return true;
+  const activeTag = document.activeElement?.tagName;
+  if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return true;
+  return false;
+}
+
+function runSectionBreakSnap() {
+  if (isSnapBlocked() || sectionBreakStops.length === 0) return;
+  if (Math.abs(lenis.velocity) > 1.4) {
+    snapIdleTimer = setTimeout(runSectionBreakSnap, 110);
+    return;
+  }
+
+  const currentY = window.scrollY || document.documentElement.scrollTop;
+  const captureRadius = Math.min(window.innerHeight * 0.34, 280);
+
+  let bestStop = null;
+  let bestScore = Infinity;
+
+  for (let i = 0; i < sectionBreakStops.length; i++) {
+    const stop = sectionBreakStops[i];
+    const delta = stop - currentY;
+    const dist = Math.abs(delta);
+    if (dist < 6 || dist > captureRadius) continue;
+
+    // Slightly favor the stop in the direction the user was scrolling
+    const sameDirection = (delta > 0 && lastWheelDir > 0) || (delta < 0 && lastWheelDir < 0);
+    const score = sameDirection ? dist * 0.72 : dist;
+
+    if (score < bestScore) {
+      bestScore = score;
+      bestStop = stop;
+    }
+  }
+
+  if (bestStop !== null) {
+    isProgrammaticSnap = true;
+    lenis.scrollTo(bestStop, {
+      duration: 0.62,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+      lock: false,
+      onComplete: () => {
+        isProgrammaticSnap = false;
+      }
+    });
+  }
+}
+
+if (lenis) {
+  window.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaY) < 2) return;
+    lastWheelDir = e.deltaY > 0 ? 1 : -1;
+    isProgrammaticSnap = false;
+    clearTimeout(snapIdleTimer);
+    snapIdleTimer = setTimeout(runSectionBreakSnap, 180);
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', () => {
+    clearTimeout(snapIdleTimer);
+    isProgrammaticSnap = false;
+  }, { passive: true });
+
+  // Clean PageDown / PageUp section-break stepping on desktop
+  window.addEventListener('keydown', (e) => {
+    if (isSnapBlocked()) return;
+    if (e.key !== 'PageDown' && e.key !== 'PageUp') return;
+
+    computeSectionBreakStops();
+    if (sectionBreakStops.length === 0) return;
+
+    const currentY = window.scrollY || document.documentElement.scrollTop;
+    let targetStop = null;
+
+    if (e.key === 'PageDown') {
+      targetStop = sectionBreakStops.find(y => y > currentY + 40);
+    } else {
+      for (let i = sectionBreakStops.length - 1; i >= 0; i--) {
+        if (sectionBreakStops[i] < currentY - 40) {
+          targetStop = sectionBreakStops[i];
+          break;
+        }
+      }
+    }
+
+    if (targetStop !== undefined && targetStop !== null) {
+      e.preventDefault();
+      clearTimeout(snapIdleTimer);
+      isProgrammaticSnap = true;
+      lenis.scrollTo(targetStop, {
+        duration: 0.78,
+        easing: (t) => 1 - Math.pow(1 - t, 3),
+        lock: false,
+        onComplete: () => {
+          isProgrammaticSnap = false;
+        }
+      });
+    }
+  });
+
+  window.addEventListener('load', () => setTimeout(computeSectionBreakStops, 400));
+  window.addEventListener('resize', computeSectionBreakStops, { passive: true });
+  document.addEventListener('projects:rendered', () => setTimeout(computeSectionBreakStops, 100));
+}
+
 // ===== STAT COUNTERS (ALL VIEWPORTS + REDUCED MOTION + SCROLL FALLBACK) =====
 function formatStatValue(val, prefix, suffix, decimals) {
   return `${prefix}${val.toFixed(decimals)}${suffix}`;
@@ -178,6 +329,7 @@ function finishLoaderEntry() {
   initStatCounters();
   checkVisibleStats();
   cacheSectionOffsets();
+  computeSectionBreakStops();
   updateScrollUI();
 }
 
@@ -1117,6 +1269,7 @@ function applyProjectFilter(filter) {
 
   initProjectStackAnimations();
   cacheSectionOffsets();
+  computeSectionBreakStops();
 }
 
 filterBtns.forEach(btn => {
