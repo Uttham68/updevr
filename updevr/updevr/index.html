@@ -49,11 +49,14 @@
 
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- PAGE LOADER -->
+  <!-- PAGE LOADER + 3D UP.dev ZOOM INTRO -->
   <div id="page-loader" aria-hidden="true">
-    <div class="loader-text">UP.dev</div>
-    <div class="loader-bar-wrap">
-      <div class="loader-bar"></div>
+    <div class="loader-brand-stage">
+      <div class="loader-text">UP.dev</div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar"></div>
+      </div>
+      <div class="loader-sub">Entering Workspace</div>
     </div>
   </div>
 
@@ -286,8 +289,8 @@
   <!-- ==================== ABOUT ==================== -->
   <section id="about">
     <div class="container">
-      <div class="row align-items-center gy-5">
-        <div class="col-lg-5 sr sr-left">
+      <div class="row align-items-lg-start gy-5">
+        <div class="col-lg-5 sr sr-left sticky-sidebar-col">
           <div class="about-avatar">
             <div class="avatar-box border-beam-card spotlight-card" data-tilt data-tilt-max="6" data-tilt-speed="400"
               data-tilt-glare data-tilt-max-glare="0.12">
@@ -494,239 +497,252 @@
         <button type="button" class="filter-btn" data-filter="frontend">Frontend &amp; Mobile</button>
       </div>
 
-      <div class="project-grid">
-        <!-- Project 1: January Delight Food Truck (Featured Platform) -->
-        <div class="project-card featured sr sr-delay-1 spotlight-card border-beam-card" data-tech="fullstack"
-          data-project-id="januarydelight" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.12"
-          data-tilt-speed="400">
-          <div class="proj-thumb">
-            <div class="proj-browser-bar">
-              <div class="proj-browser-dots">
-                <span class="proj-browser-dot" style="background:#ff5f57;"></span>
-                <span class="proj-browser-dot" style="background:#febc2e;"></span>
-                <span class="proj-browser-dot" style="background:#28c840;"></span>
-                <span class="proj-browser-url"><i class="bi bi-lock-fill"
-                    style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>januarydelight.com</span>
+      <div class="project-grid project-stack">
+        <!-- Project 1: January Delight Food Truck -->
+        <div class="project-card" style="--stack-index: 0;" data-tech="fullstack" data-project-id="januarydelight">
+          <div class="proj-card-inner spotlight-card border-beam-card">
+            <div class="proj-thumb">
+              <div class="proj-browser-bar">
+                <div class="proj-browser-dots">
+                  <span class="proj-browser-dot" style="background:#ff5f57;"></span>
+                  <span class="proj-browser-dot" style="background:#febc2e;"></span>
+                  <span class="proj-browser-dot" style="background:#28c840;"></span>
+                  <span class="proj-browser-url"><i class="bi bi-lock-fill"
+                      style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>januarydelight.com</span>
+                </div>
+                <span class="badge"
+                  style="background:rgba(255,107,53,0.2); color:#ff6b35; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(255,107,53,0.3);">LIVE
+                  PRODUCTION</span>
               </div>
-              <span class="badge"
-                style="background:rgba(255,107,53,0.2); color:#ff6b35; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(255,107,53,0.3);">LIVE
-                PRODUCTION</span>
+              <div class="proj-thumb-inner">
+                <img src="./preview_januarydelight.jpg" alt="January Delight Live Ordering Platform"
+                  class="proj-preview-img" loading="eager" decoding="async" />
+                <div class="proj-overlay-glow"></div>
+              </div>
+              <div class="proj-chip">
+                <span class="big" style="color:var(--accent);">01</span>
+                PROJECT
+              </div>
             </div>
-            <div class="proj-thumb-inner">
-              <img src="./preview_januarydelight.jpg" alt="January Delight Live Ordering Platform"
-                class="proj-preview-img" loading="eager" decoding="async" />
-              <div class="proj-overlay-glow"></div>
-            </div>
-            <div class="proj-chip">
-              <span class="big" style="color:var(--accent);">01</span>
-              PROJECT
-            </div>
-          </div>
-          <div class="proj-body">
-            <div class="proj-tags">
-              <span class="proj-tag">Node.js</span>
-              <span class="proj-tag">Cloudflare Workers</span>
-              <span class="proj-tag">Python</span>
-              <span class="proj-tag">Flask</span>
-              <span class="proj-tag">REST APIs</span>
-              <span class="proj-tag">Vanilla JS</span>
-            </div>
-            <div class="proj-title">January Delight — Serverless Ordering &amp; Real-Time Sync Platform</div>
-            <p class="proj-desc">Architected a serverless ordering platform using Node.js on Cloudflare Workers and
-              RESTful APIs that maintained 99.9% uptime to process real-time customer orders with high availability.
-              Constructed a real-time order pipeline with live admin panel synchronization (&lt;500ms latency) and full
-              security layers.</p>
-            <div class="proj-footer">
-              <a href="https://www.januarydelight.com/" target="_blank" rel="noopener noreferrer" class="proj-link">Live Platform <i
-                  class="bi bi-arrow-right" aria-hidden="true"></i></a>
-              <div class="proj-links-right">
-                <a href="https://www.januarydelight.com/" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
-                  title="Live Site" aria-label="Open January Delight live site"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+            <div class="proj-body">
+              <div>
+                <div class="proj-tags">
+                  <span class="proj-tag">Node.js</span>
+                  <span class="proj-tag">Cloudflare Workers</span>
+                  <span class="proj-tag">Python</span>
+                  <span class="proj-tag">Flask</span>
+                  <span class="proj-tag">REST APIs</span>
+                  <span class="proj-tag">Vanilla JS</span>
+                </div>
+                <div class="proj-title">January Delight — Serverless Ordering &amp; Real-Time Sync Platform</div>
+                <p class="proj-desc">Architected a serverless ordering platform using Node.js on Cloudflare Workers and
+                  RESTful APIs that maintained 99.9% uptime to process real-time customer orders with high availability.
+                  Constructed a real-time order pipeline with live admin panel synchronization (&lt;500ms latency) and full
+                  security layers.</p>
+              </div>
+              <div class="proj-footer">
+                <a href="https://www.januarydelight.com/" target="_blank" rel="noopener noreferrer" class="proj-link">Live Platform <i
+                    class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <div class="proj-links-right">
+                  <a href="https://www.januarydelight.com/" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
+                    title="Live Site" aria-label="Open January Delight live site"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Project 2: Shiksha Guard (Side card) -->
-        <div class="project-card side sr sr-delay-2 spotlight-card" data-tech="ai fullstack frontend"
-          data-project-id="shikshaguard" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.12"
-          data-tilt-speed="400">
-          <div class="proj-thumb">
-            <div class="proj-browser-bar">
-              <div class="proj-browser-dots">
-                <span class="proj-browser-dot" style="background:#ff5f57;"></span>
-                <span class="proj-browser-dot" style="background:#febc2e;"></span>
-                <span class="proj-browser-dot" style="background:#28c840;"></span>
-                <span class="proj-browser-url"><i class="bi bi-lock-fill"
-                    style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>shikshaguard-frontend.onrender.com</span>
+        <!-- Project 2: Shiksha Guard -->
+        <div class="project-card" style="--stack-index: 1;" data-tech="ai fullstack frontend" data-project-id="shikshaguard">
+          <div class="proj-card-inner spotlight-card">
+            <div class="proj-thumb">
+              <div class="proj-browser-bar">
+                <div class="proj-browser-dots">
+                  <span class="proj-browser-dot" style="background:#ff5f57;"></span>
+                  <span class="proj-browser-dot" style="background:#febc2e;"></span>
+                  <span class="proj-browser-dot" style="background:#28c840;"></span>
+                  <span class="proj-browser-url"><i class="bi bi-lock-fill"
+                      style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>shikshaguard-frontend.onrender.com</span>
+                </div>
+                <span class="badge"
+                  style="background:rgba(76,201,240,0.2); color:#4cc9f0; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(76,201,240,0.3);">AI
+                  SYSTEM</span>
               </div>
-              <span class="badge"
-                style="background:rgba(76,201,240,0.2); color:#4cc9f0; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(76,201,240,0.3);">AI
-                SYSTEM</span>
+              <div class="proj-thumb-inner">
+                <img src="./preview_shikshaguard.jpg" alt="Shiksha Guard AI Assessment Platform" class="proj-preview-img"
+                  loading="eager" decoding="async" />
+                <div class="proj-overlay-glow"></div>
+              </div>
+              <div class="proj-chip">
+                <span class="big" style="color:var(--blue);">02</span>
+                PROJECT
+              </div>
             </div>
-            <div class="proj-thumb-inner">
-              <img src="./preview_shikshaguard.jpg" alt="Shiksha Guard AI Assessment Platform" class="proj-preview-img"
-                loading="eager" decoding="async" />
-              <div class="proj-overlay-glow"></div>
-            </div>
-            <div class="proj-chip">
-              <span class="big" style="color:var(--blue);">02</span>
-              PROJECT
-            </div>
-          </div>
-          <div class="proj-body">
-            <div class="proj-tags">
-              <span class="proj-tag">React.js</span>
-              <span class="proj-tag">FastAPI</span>
-              <span class="proj-tag">REST APIs</span>
-              <span class="proj-tag">India AI 2026</span>
-            </div>
-            <div class="proj-title">Shiksha Guard — AI Infrastructure Validator (Team Project)</div>
-            <p class="proj-desc">Engineered frontend architecture and integrated REST APIs for a government-facing AI
-              validation system under Samagra Shiksha, resulting in a live pitch to AiKosh officials. Recognized as a
-              featured submission in the national India AI Innovation Challenge 2026.</p>
-            <div class="proj-footer">
-              <a href="https://shikshaguard-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" class="proj-link">Live Platform <i
-                  class="bi bi-arrow-right" aria-hidden="true"></i></a>
-              <div class="proj-links-right">
-                <a href="https://shikshaguard-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
-                  title="Live Site" aria-label="Open Shiksha Guard live platform"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
-                <a href="https://github.com/Uttham68/ShikshaGuard" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
-                  title="GitHub Repository" aria-label="Open Shiksha Guard GitHub repository"><i class="bi bi-github" aria-hidden="true"></i></a>
+            <div class="proj-body">
+              <div>
+                <div class="proj-tags">
+                  <span class="proj-tag">React.js</span>
+                  <span class="proj-tag">FastAPI</span>
+                  <span class="proj-tag">REST APIs</span>
+                  <span class="proj-tag">India AI 2026</span>
+                </div>
+                <div class="proj-title">Shiksha Guard — AI Infrastructure Validator (Team Project)</div>
+                <p class="proj-desc">Engineered frontend architecture and integrated REST APIs for a government-facing AI
+                  validation system under Samagra Shiksha, resulting in a live pitch to AiKosh officials. Recognized as a
+                  featured submission in the national India AI Innovation Challenge 2026.</p>
+              </div>
+              <div class="proj-footer">
+                <a href="https://shikshaguard-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" class="proj-link">Live Platform <i
+                    class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <div class="proj-links-right">
+                  <a href="https://shikshaguard-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
+                    title="Live Site" aria-label="Open Shiksha Guard live platform"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                  <a href="https://github.com/Uttham68/ShikshaGuard" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
+                    title="GitHub Repository" aria-label="Open Shiksha Guard GitHub repository"><i class="bi bi-github" aria-hidden="true"></i></a>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Project 3: meeCrebit -->
-        <div class="project-card half sr sr-delay-1 spotlight-card" data-tech="ai frontend" data-project-id="meecrebit"
-          data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.12" data-tilt-speed="400">
-          <div class="proj-thumb" style="height:190px;">
-            <div class="proj-browser-bar">
-              <div class="proj-browser-dots">
-                <span class="proj-browser-dot" style="background:#ff5f57;"></span>
-                <span class="proj-browser-dot" style="background:#febc2e;"></span>
-                <span class="proj-browser-dot" style="background:#28c840;"></span>
-                <span class="proj-browser-url"><i class="bi bi-lock-fill"
-                    style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>meecrebit.app</span>
+        <div class="project-card" style="--stack-index: 2;" data-tech="ai frontend" data-project-id="meecrebit">
+          <div class="proj-card-inner spotlight-card">
+            <div class="proj-thumb">
+              <div class="proj-browser-bar">
+                <div class="proj-browser-dots">
+                  <span class="proj-browser-dot" style="background:#ff5f57;"></span>
+                  <span class="proj-browser-dot" style="background:#febc2e;"></span>
+                  <span class="proj-browser-dot" style="background:#28c840;"></span>
+                  <span class="proj-browser-url"><i class="bi bi-lock-fill"
+                      style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>meecrebit.app</span>
+                </div>
+                <span class="badge"
+                  style="background:rgba(152,224,110,0.2); color:#98e06e; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(152,224,110,0.3);">ON-DEVICE
+                  AI</span>
               </div>
-              <span class="badge"
-                style="background:rgba(152,224,110,0.2); color:#98e06e; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(152,224,110,0.3);">ON-DEVICE
-                AI</span>
+              <div class="proj-thumb-inner">
+                <img src="./preview_meecrebit.jpg" alt="meeCrebit Finance App" class="proj-preview-img" loading="eager" decoding="async" />
+                <div class="proj-overlay-glow"></div>
+              </div>
+              <div class="proj-chip">
+                <span class="big" style="color:#98e06e;">03</span>
+                PROJECT
+              </div>
             </div>
-            <div class="proj-thumb-inner">
-              <img src="./preview_meecrebit.jpg" alt="meeCrebit Finance App" class="proj-preview-img" loading="eager" decoding="async" />
-              <div class="proj-overlay-glow"></div>
-            </div>
-            <div class="proj-chip">
-              <span class="big" style="color:#98e06e;">03</span>
-              PROJECT
-            </div>
-          </div>
-          <div class="proj-body">
-            <div class="proj-tags">
-              <span class="proj-tag">React.js</span>
-              <span class="proj-tag">Capacitor</span>
-              <span class="proj-tag">Custom AI Engine</span>
-              <span class="proj-tag">JavaScript</span>
-            </div>
-            <div class="proj-title">meeCrebit — Privacy-First Finance App</div>
-            <p class="proj-desc">Programmed a privacy-first cross-platform mobile web app with a custom on-device AI
-              inference engine for confidential financial analytics and intelligent budgeting.</p>
-            <div class="proj-footer">
-              <a href="https://github.com/Uttham68/meeCrebit" target="_blank" rel="noopener noreferrer" class="proj-link">View Repository <i
-                  class="bi bi-arrow-right" aria-hidden="true"></i></a>
-              <div class="proj-links-right">
-                <a href="https://github.com/Uttham68/meeCrebit" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
-                  title="GitHub Repository" aria-label="Open meeCrebit GitHub repository"><i class="bi bi-github" aria-hidden="true"></i></a>
+            <div class="proj-body">
+              <div>
+                <div class="proj-tags">
+                  <span class="proj-tag">React.js</span>
+                  <span class="proj-tag">Capacitor</span>
+                  <span class="proj-tag">Custom AI Engine</span>
+                  <span class="proj-tag">JavaScript</span>
+                </div>
+                <div class="proj-title">meeCrebit — Privacy-First Finance App</div>
+                <p class="proj-desc">Programmed a privacy-first cross-platform mobile web app with a custom on-device AI
+                  inference engine for confidential financial analytics and intelligent budgeting.</p>
+              </div>
+              <div class="proj-footer">
+                <a href="https://github.com/Uttham68/meeCrebit" target="_blank" rel="noopener noreferrer" class="proj-link">View Repository <i
+                    class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <div class="proj-links-right">
+                  <a href="https://github.com/Uttham68/meeCrebit" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
+                    title="GitHub Repository" aria-label="Open meeCrebit GitHub repository"><i class="bi bi-github" aria-hidden="true"></i></a>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Project 4: Kinnera Images -->
-        <div class="project-card half sr sr-delay-2 spotlight-card" data-tech="frontend" data-project-id="kinneraimages"
-          data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.12" data-tilt-speed="400">
-          <div class="proj-thumb" style="height:190px;">
-            <div class="proj-browser-bar">
-              <div class="proj-browser-dots">
-                <span class="proj-browser-dot" style="background:#ff5f57;"></span>
-                <span class="proj-browser-dot" style="background:#febc2e;"></span>
-                <span class="proj-browser-dot" style="background:#28c840;"></span>
-                <span class="proj-browser-url"><i class="bi bi-lock-fill"
-                    style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>kinneraimages.netlify.app</span>
+        <div class="project-card" style="--stack-index: 3;" data-tech="frontend" data-project-id="kinneraimages">
+          <div class="proj-card-inner spotlight-card">
+            <div class="proj-thumb">
+              <div class="proj-browser-bar">
+                <div class="proj-browser-dots">
+                  <span class="proj-browser-dot" style="background:#ff5f57;"></span>
+                  <span class="proj-browser-dot" style="background:#febc2e;"></span>
+                  <span class="proj-browser-dot" style="background:#28c840;"></span>
+                  <span class="proj-browser-url"><i class="bi bi-lock-fill"
+                      style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>kinneraimages.netlify.app</span>
+                </div>
+                <span class="badge"
+                  style="background:rgba(124,58,237,0.2); color:#a37fe0; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(124,58,237,0.3);">STUDIO</span>
               </div>
-              <span class="badge"
-                style="background:rgba(124,58,237,0.2); color:#a37fe0; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(124,58,237,0.3);">STUDIO</span>
+              <div class="proj-thumb-inner">
+                <img src="./preview_kinneraimages.jpg" alt="Kinnera Images Studio Website" class="proj-preview-img"
+                  loading="eager" decoding="async" />
+                <div class="proj-overlay-glow"></div>
+              </div>
+              <div class="proj-chip">
+                <span class="big" style="color:#a37fe0;">04</span>
+                PROJECT
+              </div>
             </div>
-            <div class="proj-thumb-inner">
-              <img src="./preview_kinneraimages.jpg" alt="Kinnera Images Studio Website" class="proj-preview-img"
-                loading="eager" decoding="async" />
-              <div class="proj-overlay-glow"></div>
-            </div>
-            <div class="proj-chip">
-              <span class="big" style="color:#a37fe0;">04</span>
-              PROJECT
-            </div>
-          </div>
-          <div class="proj-body">
-            <div class="proj-tags">
-              <span class="proj-tag">Tailwind CSS</span>
-              <span class="proj-tag">JavaScript</span>
-              <span class="proj-tag">Production</span>
-            </div>
-            <div class="proj-title">Kinnera Images | AI &amp; Photography Studio</div>
-            <p class="proj-desc">Digital presence for Warangal's premier photography &amp; AI studio featuring dynamic
-              portfolio showcases, mobile-first design, and optimized Core Web Vitals.</p>
-            <div class="proj-footer">
-              <a href="https://kinneraimages.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-link">Live Platform <i
-                  class="bi bi-arrow-right" aria-hidden="true"></i></a>
-              <div class="proj-links-right">
-                <a href="https://kinneraimages.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
-                  title="Live Site" aria-label="Open Kinnera Images live platform"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+            <div class="proj-body">
+              <div>
+                <div class="proj-tags">
+                  <span class="proj-tag">Tailwind CSS</span>
+                  <span class="proj-tag">JavaScript</span>
+                  <span class="proj-tag">Production</span>
+                </div>
+                <div class="proj-title">Kinnera Images | AI &amp; Photography Studio</div>
+                <p class="proj-desc">Digital presence for Warangal's premier photography &amp; AI studio featuring dynamic
+                  portfolio showcases, mobile-first design, and optimized Core Web Vitals.</p>
+              </div>
+              <div class="proj-footer">
+                <a href="https://kinneraimages.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-link">Live Platform <i
+                    class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <div class="proj-links-right">
+                  <a href="https://kinneraimages.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
+                    title="Live Site" aria-label="Open Kinnera Images live platform"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Project 5: BingeHub -->
-        <div class="project-card full sr sr-delay-3 spotlight-card" data-tech="frontend" data-project-id="bingehub"
-          data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.12" data-tilt-speed="400">
-          <div class="proj-thumb" style="height:210px;">
-            <div class="proj-browser-bar">
-              <div class="proj-browser-dots">
-                <span class="proj-browser-dot" style="background:#ff5f57;"></span>
-                <span class="proj-browser-dot" style="background:#febc2e;"></span>
-                <span class="proj-browser-dot" style="background:#28c840;"></span>
-                <span class="proj-browser-url"><i class="bi bi-lock-fill"
-                    style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>bingehubz.netlify.app</span>
+        <div class="project-card" style="--stack-index: 4;" data-tech="frontend" data-project-id="bingehub">
+          <div class="proj-card-inner spotlight-card">
+            <div class="proj-thumb">
+              <div class="proj-browser-bar">
+                <div class="proj-browser-dots">
+                  <span class="proj-browser-dot" style="background:#ff5f57;"></span>
+                  <span class="proj-browser-dot" style="background:#febc2e;"></span>
+                  <span class="proj-browser-dot" style="background:#28c840;"></span>
+                  <span class="proj-browser-url"><i class="bi bi-lock-fill"
+                      style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>bingehubz.netlify.app</span>
+                </div>
+                <span class="badge"
+                  style="background:rgba(255,209,102,0.2); color:#ffd166; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(255,209,102,0.3);">WEB
+                  APP</span>
               </div>
-              <span class="badge"
-                style="background:rgba(255,209,102,0.2); color:#ffd166; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(255,209,102,0.3);">WEB
-                APP</span>
+              <div class="proj-thumb-inner">
+                <img src="./preview_bingehub.jpg" alt="BingeHub Anime & TV Tracker" class="proj-preview-img"
+                  loading="eager" decoding="async" />
+                <div class="proj-overlay-glow"></div>
+              </div>
+              <div class="proj-chip">
+                <span class="big" style="color:var(--accent2);">05</span>
+                PROJECT
+              </div>
             </div>
-            <div class="proj-thumb-inner">
-              <img src="./preview_bingehub.jpg" alt="BingeHub Anime & TV Tracker" class="proj-preview-img"
-                loading="eager" decoding="async" />
-              <div class="proj-overlay-glow"></div>
-            </div>
-            <div class="proj-chip">
-              <span class="big" style="color:var(--accent2);">05</span>
-              PROJECT
-            </div>
-          </div>
-          <div class="proj-body">
-            <div class="proj-tags"><span class="proj-tag">HTML5</span><span class="proj-tag">CSS3</span><span
-                class="proj-tag">JavaScript</span><span class="proj-tag">REST APIs</span></div>
-            <div class="proj-title">BingeHub | Anime &amp; TV Tracking Web Application</div>
-            <p class="proj-desc">Interactive tracker for television shows and anime with dynamic search, status
-              filtering, responsive visual cards, and state persistence.</p>
-            <div class="proj-footer">
-              <a href="https://bingehubz.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-link">Live Platform <i
-                  class="bi bi-arrow-right" aria-hidden="true"></i></a>
-              <div class="proj-links-right">
-                <a href="https://bingehubz.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
-                  title="Live Site" aria-label="Open BingeHub live platform"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+            <div class="proj-body">
+              <div>
+                <div class="proj-tags"><span class="proj-tag">HTML5</span><span class="proj-tag">CSS3</span><span
+                    class="proj-tag">JavaScript</span><span class="proj-tag">REST APIs</span></div>
+                <div class="proj-title">BingeHub | Anime &amp; TV Tracking Web Application</div>
+                <p class="proj-desc">Interactive tracker for television shows and anime with dynamic search, status
+                  filtering, responsive visual cards, and state persistence.</p>
+              </div>
+              <div class="proj-footer">
+                <a href="https://bingehubz.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-link">Live Platform <i
+                    class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <div class="proj-links-right">
+                  <a href="https://bingehubz.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-icon-btn magnetic-btn"
+                    title="Live Site" aria-label="Open BingeHub live platform"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                </div>
               </div>
             </div>
           </div>
@@ -747,8 +763,8 @@
   <!-- ==================== EXPERIENCE & EDUCATION ==================== -->
   <section id="experience" style="background:var(--surface);">
     <div class="container">
-      <div class="row gy-5">
-        <div class="col-lg-4 sr sr-left">
+      <div class="row align-items-lg-start gy-5">
+        <div class="col-lg-4 sr sr-left sticky-sidebar-col">
           <div class="eyebrow">Background</div>
           <h2 class="section-h">Experience &<br />Education</h2>
           <div class="rule"></div>
@@ -920,7 +936,7 @@
 
       <div class="contact-wrap sr">
         <!-- Info column -->
-        <div>
+        <div class="contact-sidebar sticky-sidebar-col">
           <div class="eyebrow">Contact Details</div>
           <h3
             style="font-family:var(--font-display); font-size:1.4rem; font-weight:700; margin-bottom:0.5rem; letter-spacing:-0.02em;">
@@ -1098,7 +1114,8 @@
     </div>
   </div>
 
-  <!-- Animations (GSAP, ScrollTrigger, VanillaTilt) -->
+  <!-- Smooth Scroll (Lenis) & Animations (GSAP, ScrollTrigger, VanillaTilt) -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>

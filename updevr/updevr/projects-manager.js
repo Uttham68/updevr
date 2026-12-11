@@ -164,10 +164,7 @@ window.renderDynamicProjects = async function() {
 
   let html = '';
   projects.forEach((proj, idx) => {
-    const cardClass = proj.cardType || (idx === 0 ? 'featured' : idx === 1 ? 'side' : 'half');
-    const delayClass = `sr-delay-${(idx % 3) + 1}`;
-    const borderBeamClass = (proj.cardType === 'featured') ? 'border-beam-card' : '';
-    const heightStyle = (proj.cardType === 'half') ? 'style="height:190px;"' : (proj.cardType === 'full') ? 'style="height:210px;"' : '';
+    const borderBeamClass = (proj.cardType === 'featured' || idx === 0) ? 'border-beam-card' : '';
     const chipColor = chipColors[idx % chipColors.length];
     const chipNum = String(idx + 1).padStart(2, '0');
 
@@ -192,36 +189,40 @@ window.renderDynamicProjects = async function() {
     const actionsHtml = actionButtons.length ? `<div class="proj-links-right">${actionButtons.join('')}</div>` : '';
 
     html += `
-      <div class="project-card ${cardClass} sr ${delayClass} spotlight-card ${borderBeamClass}"
+      <div class="project-card"
+        style="--stack-index: ${idx};"
         data-tech="${proj.category || 'fullstack'}"
-        data-project-id="${proj.id}"
-        data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.12" data-tilt-speed="400">
-        <div class="proj-thumb" ${heightStyle}>
-          <div class="proj-browser-bar">
-            <div class="proj-browser-dots">
-              <span class="proj-browser-dot" style="background:#ff5f57;"></span>
-              <span class="proj-browser-dot" style="background:#febc2e;"></span>
-              <span class="proj-browser-dot" style="background:#28c840;"></span>
-              <span class="proj-browser-url"><i class="bi bi-lock-fill" style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>${proj.browserUrl || 'project.app'}</span>
+        data-project-id="${proj.id}">
+        <div class="proj-card-inner spotlight-card ${borderBeamClass}">
+          <div class="proj-thumb">
+            <div class="proj-browser-bar">
+              <div class="proj-browser-dots">
+                <span class="proj-browser-dot" style="background:#ff5f57;"></span>
+                <span class="proj-browser-dot" style="background:#febc2e;"></span>
+                <span class="proj-browser-dot" style="background:#28c840;"></span>
+                <span class="proj-browser-url"><i class="bi bi-lock-fill" style="font-size:0.55rem; margin-right:4px;" aria-hidden="true"></i>${proj.browserUrl || 'project.app'}</span>
+              </div>
+              <span class="badge" style="background:${proj.badgeColor || 'rgba(255,107,53,0.2)'}; color:${proj.badgeTextColor || '#ff6b35'}; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(255,107,53,0.3);">${proj.badgeText || 'PROJECT'}</span>
             </div>
-            <span class="badge" style="background:${proj.badgeColor || 'rgba(255,107,53,0.2)'}; color:${proj.badgeTextColor || '#ff6b35'}; font-family:var(--font-mono); font-size:0.6rem; border:1px solid rgba(255,107,53,0.3);">${proj.badgeText || 'PROJECT'}</span>
+            <div class="proj-thumb-inner">
+              <img src="${previewSrc}" alt="${proj.title}" class="proj-preview-img" loading="eager" decoding="async" onerror="this.onerror=null; this.src='${fallbackSrc}';" />
+              <div class="proj-overlay-glow"></div>
+            </div>
+            <div class="proj-chip">
+              <span class="big" style="color:${chipColor};">${chipNum}</span>
+              PROJECT
+            </div>
           </div>
-          <div class="proj-thumb-inner">
-            <img src="${previewSrc}" alt="${proj.title}" class="proj-preview-img" loading="eager" decoding="async" onerror="this.onerror=null; this.src='${fallbackSrc}';" />
-            <div class="proj-overlay-glow"></div>
-          </div>
-          <div class="proj-chip">
-            <span class="big" style="color:${chipColor};">${chipNum}</span>
-            PROJECT
-          </div>
-        </div>
-        <div class="proj-body">
-          <div class="proj-tags">${tagsHtml}</div>
-          <div class="proj-title">${proj.title}</div>
-          <p class="proj-desc">${proj.desc}</p>
-          <div class="proj-footer">
-            ${primaryCtaHtml}
-            ${actionsHtml}
+          <div class="proj-body">
+            <div>
+              <div class="proj-tags">${tagsHtml}</div>
+              <div class="proj-title">${proj.title}</div>
+              <p class="proj-desc">${proj.desc}</p>
+            </div>
+            <div class="proj-footer">
+              ${primaryCtaHtml}
+              ${actionsHtml}
+            </div>
           </div>
         </div>
       </div>
@@ -229,15 +230,6 @@ window.renderDynamicProjects = async function() {
   });
 
   grid.innerHTML = html;
-
-  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hasCoarsePointer = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
-
-  // Re-initialize VanillaTilt for newly rendered dynamic elements
-  if (typeof VanillaTilt !== 'undefined' && !hasCoarsePointer && !prefersReducedMotion && window.innerWidth > 768) {
-    const newCards = grid.querySelectorAll('[data-tilt]');
-    VanillaTilt.init(newCards);
-  }
 
   document.dispatchEvent(new CustomEvent('projects:rendered', { detail: projects }));
 };

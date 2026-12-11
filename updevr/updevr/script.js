@@ -13,6 +13,54 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+// ===== BUTTER-SMOOTH LENIS SCROLL (DESKTOP FINE POINTER ONLY; ZERO scroll-behavior CONFLICT) =====
+let lenis = null;
+
+if (typeof Lenis !== 'undefined' && !hasCoarsePointer && !prefersReducedMotion && window.innerWidth > 991) {
+  lenis = new Lenis({
+    lerp: 0.12,
+    wheelMultiplier: 1.0,
+    orientation: 'vertical',
+    gestureOrientation: 'vertical',
+    smoothWheel: true,
+    syncTouch: false
+  });
+
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    lenis.on('scroll', () => {
+      ScrollTrigger.update();
+      if (typeof scheduleScrollUI === 'function') scheduleScrollUI();
+    });
+    gsap.ticker.add((time) => {
+      if (lenis) lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  } else {
+    const lenisRaf = (time) => {
+      if (lenis) lenis.raf(time);
+      requestAnimationFrame(lenisRaf);
+    };
+    requestAnimationFrame(lenisRaf);
+  }
+}
+
+// Smooth anchor navigation (works seamlessly with Lenis on desktop & native on mobile)
+document.addEventListener('click', (e) => {
+  const anchor = e.target.closest('a[href^="#"]');
+  if (!anchor) return;
+  const href = anchor.getAttribute('href');
+  if (!href || href === '#') return;
+  const target = document.querySelector(href);
+  if (!target) return;
+
+  e.preventDefault();
+  if (lenis) {
+    lenis.scrollTo(target, { offset: -72, duration: 0.85 });
+  } else {
+    target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+});
+
 // ===== STAT COUNTERS (ALL VIEWPORTS + REDUCED MOTION + SCROLL FALLBACK) =====
 function formatStatValue(val, prefix, suffix, decimals) {
   return `${prefix}${val.toFixed(decimals)}${suffix}`;
@@ -100,38 +148,108 @@ function initStatCounters() {
   checkVisibleStats();
 }
 
-// ===== PAGE LOADER & INITIALIZATION =====
-let loaderDismissed = false;
+// ===== PAGE LOADER + 3D SPATIAL ZOOM PORTAL ENTRY =====
+let loaderStarted = false;
+let loaderFinished = false;
+let portalTimeline = null;
 
-function dismissLoader() {
-  if (loaderDismissed) return;
-  loaderDismissed = true;
+function finishLoaderEntry() {
+  if (loaderFinished) return;
+  loaderFinished = true;
+
+  if (portalTimeline) {
+    portalTimeline.kill();
+    portalTimeline = null;
+  }
 
   const loader = document.getElementById('page-loader');
   if (loader) {
     loader.classList.add('hidden');
   }
 
+  const mainEl = document.getElementById('main-content');
+  if (mainEl && typeof gsap !== 'undefined') {
+    gsap.set(mainEl, { clearProps: 'transform,opacity' });
+  }
+
   initHeroAnimations();
   initSectionScrollAnimations();
+  initProjectStackAnimations();
   initStatCounters();
   checkVisibleStats();
+  cacheSectionOffsets();
+  updateScrollUI();
+}
+
+function play3DPortalEntry() {
+  if (loaderStarted || loaderFinished) return;
+  loaderStarted = true;
+
+  const loader = document.getElementById('page-loader');
+  if (!loader || prefersReducedMotion || typeof gsap === 'undefined') {
+    finishLoaderEntry();
+    return;
+  }
+
+  const brandStage = loader.querySelector('.loader-brand-stage');
+  const mainEl = document.getElementById('main-content');
+
+  // Allow instant skip by clicking anywhere on the loader
+  loader.addEventListener('click', finishLoaderEntry, { once: true });
+
+  portalTimeline = gsap.timeline({
+    onComplete: finishLoaderEntry
+  });
+
+  if (mainEl) {
+    gsap.set(mainEl, { scale: 0.93, opacity: 0.25, transformOrigin: 'center top', force3D: true });
+  }
+
+  // Clean 3D spatial zoom of UP.dev straight into the live workspace
+  if (brandStage) {
+    portalTimeline.to(brandStage, {
+      scale: 3.2,
+      z: 360,
+      opacity: 0,
+      duration: 0.58,
+      ease: 'power3.in',
+      force3D: true
+    }, 0);
+  }
+
+  if (mainEl) {
+    portalTimeline.to(mainEl, {
+      scale: 1,
+      opacity: 1,
+      duration: 0.65,
+      ease: 'power3.out',
+      force3D: true,
+      clearProps: 'transform,opacity'
+    }, 0.22);
+  }
+
+  portalTimeline.to(loader, {
+    opacity: 0,
+    duration: 0.38,
+    ease: 'power2.out'
+  }, 0.34);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   initStatCounters();
 });
 
+const loaderWaitMs = prefersReducedMotion ? 0 : 620;
 if (document.readyState === 'complete') {
-  setTimeout(dismissLoader, prefersReducedMotion ? 0 : 350);
+  setTimeout(play3DPortalEntry, loaderWaitMs);
 } else {
   window.addEventListener('load', () => {
-    setTimeout(dismissLoader, prefersReducedMotion ? 0 : 350);
+    setTimeout(play3DPortalEntry, loaderWaitMs);
   });
 }
 
 // Hard failsafe so page loader never stays stuck
-setTimeout(dismissLoader, 2000);
+setTimeout(finishLoaderEntry, 2400);
 
 // ===== HERO ENTRANCE TIMELINE =====
 function initHeroAnimations() {
@@ -188,11 +306,16 @@ function initHeroAnimations() {
   }
 }
 
-// ===== SECTION-WISE SCROLL-TRIGGERED GSAP ANIMATIONS =====
+// ===== SECTION-WISE REVERSIBLE PARALLAX & SCROLL-TRIGGERED GSAP ANIMATIONS =====
+let sectionAnimationsInitialized = false;
+
 function initSectionScrollAnimations() {
+  if (sectionAnimationsInitialized) return;
+  sectionAnimationsInitialized = true;
+
   // On Mobile or Reduced Motion: Ensure everything is immediately visible and lightweight
   if (isMobileViewport() || prefersReducedMotion) {
-    document.querySelectorAll('.sr, .sr-left, .sr-right, .project-card, .skill-card, .tl-item, .contact-info-item, .contact-form').forEach(el => {
+    document.querySelectorAll('.sr, .sr-left, .sr-right, .skill-card, .tl-item, .contact-info-item, .contact-form').forEach(el => {
       el.style.opacity = '1';
       el.style.transform = 'none';
       el.classList.add('visible');
@@ -205,12 +328,9 @@ function initSectionScrollAnimations() {
     } else {
       const skillObs = new IntersectionObserver((entries) => {
         entries.forEach(e => {
-          if (e.isIntersecting) {
-            const bar = e.target.querySelector('.skill-level-bar');
-            if (bar && bar.dataset.width) {
-              bar.style.width = bar.dataset.width + '%';
-            }
-            skillObs.unobserve(e.target);
+          const bar = e.target.querySelector('.skill-level-bar');
+          if (bar && bar.dataset.width) {
+            bar.style.width = e.isIntersecting ? bar.dataset.width + '%' : '0%';
           }
         });
       }, { threshold: 0.2 });
@@ -220,7 +340,7 @@ function initSectionScrollAnimations() {
     return;
   }
 
-  // On Desktop: Run Full High-Fidelity GSAP & ScrollTrigger Animations
+  // On Desktop: Run Reversible Forward/Backward Parallax & ScrollTrigger Reveals
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
     document.querySelectorAll('.skill-level-bar[data-width]').forEach(bar => {
       bar.style.width = bar.dataset.width + '%';
@@ -228,68 +348,110 @@ function initSectionScrollAnimations() {
     return;
   }
 
-  // 1. STATS STRIP
+  const scrubMode = lenis ? true : 0.45;
+
+  // 0. HERO EXIT PARALLAX (Scrubbed 1:1 forward & reverse)
+  gsap.to('#hero .hero-graphic', {
+    y: -44,
+    ease: 'none',
+    force3D: true,
+    scrollTrigger: {
+      trigger: '#hero',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: scrubMode
+    }
+  });
+
+  gsap.to('#hero .col-lg-7', {
+    y: -24,
+    ease: 'none',
+    force3D: true,
+    scrollTrigger: {
+      trigger: '#hero',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: scrubMode
+    }
+  });
+
+  // 1. STATS STRIP (Reversible)
   gsap.fromTo('.stat-item',
-    { y: 28, opacity: 0 },
+    { y: 22, opacity: 0 },
     {
       y: 0,
       opacity: 1,
-      stagger: 0.1,
-      duration: 0.65,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
+      stagger: 0.07,
+      duration: 0.55,
+      ease: 'power2.out',
+      force3D: true,
       scrollTrigger: {
         trigger: '.stats-strip',
-        start: 'top 90%',
-        toggleActions: 'play none none none'
+        start: 'top 92%',
+        toggleActions: 'play none none reverse'
       }
     }
   );
 
-  // 2. ABOUT SECTION
+  // 2. ABOUT SECTION (Sticky Avatar Sidebar + Parallax Bio Column, Reversible)
   const aboutTl = gsap.timeline({
     scrollTrigger: {
       trigger: '#about',
-      start: 'top 90%',
-      toggleActions: 'play none none none'
+      start: 'top 88%',
+      toggleActions: 'play none none reverse'
     }
   });
 
   aboutTl
     .fromTo('#about .about-avatar',
-      { x: -50, opacity: 0, scale: 0.95 },
-      { x: 0, opacity: 1, scale: 1, duration: 0.65, ease: 'power3.out', clearProps: 'transform,opacity' }
+      { x: -32, opacity: 0, scale: 0.96 },
+      { x: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'power2.out', force3D: true }
     )
     .fromTo('#about .avatar-chip',
-      { scale: 0, opacity: 0 },
-      { scale: 1, opacity: 1, stagger: 0.1, duration: 0.45, ease: 'back.out(1.8)', clearProps: 'transform,opacity' },
+      { scale: 0.6, opacity: 0 },
+      { scale: 1, opacity: 1, stagger: 0.08, duration: 0.45, ease: 'back.out(1.6)', force3D: true },
       '-=0.35'
     )
     .fromTo('#about .col-lg-6 > :not(.tech-grid)',
-      { x: 40, opacity: 0 },
-      { x: 0, opacity: 1, stagger: 0.06, duration: 0.5, ease: 'power3.out', clearProps: 'transform,opacity' },
+      { y: 22, opacity: 0 },
+      { y: 0, opacity: 1, stagger: 0.05, duration: 0.5, ease: 'power2.out', force3D: true },
       '-=0.45'
     )
     .fromTo('#about .tech-item',
-      { scale: 0.9, opacity: 0, y: 10 },
-      { scale: 1, opacity: 1, y: 0, stagger: 0.03, duration: 0.35, ease: 'back.out(1.5)', clearProps: 'transform,opacity' },
+      { scale: 0.92, opacity: 0, y: 10 },
+      { scale: 1, opacity: 1, y: 0, stagger: 0.03, duration: 0.36, ease: 'power2.out', force3D: true },
       '-=0.25'
     );
 
-  // 3. SKILLS SECTION
+  gsap.fromTo('#about .col-lg-6',
+    { y: 22 },
+    {
+      y: -16,
+      ease: 'none',
+      force3D: true,
+      scrollTrigger: {
+        trigger: '#about',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: scrubMode
+      }
+    }
+  );
+
+  // 3. SKILLS SECTION (Reversible Reveals + Reversible Skill Bars)
   gsap.fromTo('#skills .text-center > *',
-    { y: 25, opacity: 0 },
+    { y: 20, opacity: 0 },
     {
       y: 0,
       opacity: 1,
-      stagger: 0.08,
-      duration: 0.65,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
+      stagger: 0.06,
+      duration: 0.55,
+      ease: 'power2.out',
+      force3D: true,
       scrollTrigger: {
         trigger: '#skills',
-        start: 'top 82%',
-        toggleActions: 'play none none none'
+        start: 'top 86%',
+        toggleActions: 'play none none reverse'
       }
     }
   );
@@ -298,163 +460,254 @@ function initSectionScrollAnimations() {
   skillCards.forEach((card, i) => {
     const fromLeft = i % 2 === 0;
     gsap.fromTo(card,
-      { x: fromLeft ? -50 : 50, opacity: 0, scale: 0.96 },
+      { x: fromLeft ? -28 : 28, opacity: 0, scale: 0.97 },
       {
         x: 0,
         opacity: 1,
         scale: 1,
-        duration: 0.75,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
+        duration: 0.6,
+        ease: 'power2.out',
+        force3D: true,
         scrollTrigger: {
           trigger: card,
-          start: 'top 88%',
-          toggleActions: 'play none none none'
+          start: 'top 90%',
+          toggleActions: 'play none none reverse'
         }
       }
     );
 
     const bar = card.querySelector('.skill-level-bar');
     if (bar && bar.dataset.width) {
-      gsap.fromTo(bar, 
+      gsap.fromTo(bar,
         { width: '0%' },
         {
           width: `${bar.dataset.width}%`,
-          duration: 1.1,
+          duration: 0.9,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: card,
-            start: 'top 88%',
-            toggleActions: 'play none none none'
+            start: 'top 90%',
+            toggleActions: 'play none none reverse'
           }
         }
       );
     }
   });
 
-  // 4. PROJECTS SECTION
+  // 4. PROJECTS HEADER & FILTERS (Reversible)
   gsap.fromTo('#projects .container > div:first-child > *',
-    { y: 25, opacity: 0 },
-    {
-      y: 0,
-      opacity: 1,
-      stagger: 0.08,
-      duration: 0.65,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-      scrollTrigger: {
-        trigger: '#projects',
-        start: 'top 82%',
-        toggleActions: 'play none none none'
-      }
-    }
-  );
-
-  gsap.fromTo('.filter-wrap .filter-btn',
-    { y: -12, opacity: 0 },
-    {
-      y: 0,
-      opacity: 1,
-      stagger: 0.06,
-      duration: 0.45,
-      ease: 'power2.out',
-      clearProps: 'transform,opacity',
-      scrollTrigger: {
-        trigger: '.filter-wrap',
-        start: 'top 88%',
-        toggleActions: 'play none none none'
-      }
-    }
-  );
-
-  // 5. EXPERIENCE & EDUCATION
-  gsap.fromTo('#experience .col-lg-4 > *',
-    { x: -50, opacity: 0 },
-    {
-      x: 0,
-      opacity: 1,
-      stagger: 0.1,
-      duration: 0.75,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-      scrollTrigger: {
-        trigger: '#experience',
-        start: 'top 80%',
-        toggleActions: 'play none none none'
-      }
-    }
-  );
-
-  gsap.fromTo('.timeline .tl-item',
-    { x: 50, opacity: 0 },
-    {
-      x: 0,
-      opacity: 1,
-      stagger: 0.12,
-      duration: 0.75,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-      scrollTrigger: {
-        trigger: '.timeline',
-        start: 'top 80%',
-        toggleActions: 'play none none none'
-      }
-    }
-  );
-
-  // 6. CONTACT SECTION
-  gsap.fromTo('#contact .text-center > *',
     { y: 20, opacity: 0 },
     {
       y: 0,
       opacity: 1,
       stagger: 0.06,
       duration: 0.55,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
+      ease: 'power2.out',
+      force3D: true,
+      scrollTrigger: {
+        trigger: '#projects',
+        start: 'top 86%',
+        toggleActions: 'play none none reverse'
+      }
+    }
+  );
+
+  gsap.fromTo('.filter-wrap .filter-btn',
+    { y: -10, opacity: 0 },
+    {
+      y: 0,
+      opacity: 1,
+      stagger: 0.04,
+      duration: 0.4,
+      ease: 'power2.out',
+      force3D: true,
+      scrollTrigger: {
+        trigger: '.filter-wrap',
+        start: 'top 90%',
+        toggleActions: 'play none none reverse'
+      }
+    }
+  );
+
+  // 5. EXPERIENCE & EDUCATION (Sticky Sidebar + Scrubbed Parallax Timeline, Reversible)
+  gsap.fromTo('#experience .col-lg-4 > *',
+    { x: -30, opacity: 0 },
+    {
+      x: 0,
+      opacity: 1,
+      stagger: 0.07,
+      duration: 0.55,
+      ease: 'power2.out',
+      force3D: true,
+      scrollTrigger: {
+        trigger: '#experience',
+        start: 'top 86%',
+        toggleActions: 'play none none reverse'
+      }
+    }
+  );
+
+  gsap.fromTo('.timeline .tl-item',
+    { y: 24, opacity: 0 },
+    {
+      y: 0,
+      opacity: 1,
+      stagger: 0.08,
+      duration: 0.55,
+      ease: 'power2.out',
+      force3D: true,
+      scrollTrigger: {
+        trigger: '.timeline',
+        start: 'top 88%',
+        toggleActions: 'play none none reverse'
+      }
+    }
+  );
+
+  gsap.fromTo('#experience .timeline',
+    { y: 20 },
+    {
+      y: -14,
+      ease: 'none',
+      force3D: true,
+      scrollTrigger: {
+        trigger: '#experience',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: scrubMode
+      }
+    }
+  );
+
+  // 6. CONTACT SECTION (Sticky Contact Sidebar + Smooth Form, Reversible)
+  gsap.fromTo('#contact .text-center > *',
+    { y: 18, opacity: 0 },
+    {
+      y: 0,
+      opacity: 1,
+      stagger: 0.05,
+      duration: 0.5,
+      ease: 'power2.out',
+      force3D: true,
       scrollTrigger: {
         trigger: '#contact',
         start: 'top 92%',
-        toggleActions: 'play none none none'
+        toggleActions: 'play none none reverse'
       }
     }
   );
 
   gsap.fromTo('.contact-info-item',
-    { x: -35, opacity: 0 },
+    { x: -24, opacity: 0 },
     {
       x: 0,
       opacity: 1,
-      stagger: 0.06,
-      duration: 0.55,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
+      stagger: 0.05,
+      duration: 0.5,
+      ease: 'power2.out',
+      force3D: true,
       scrollTrigger: {
         trigger: '#contact',
         start: 'top 92%',
-        toggleActions: 'play none none none'
+        toggleActions: 'play none none reverse'
       }
     }
   );
 
   gsap.fromTo('.contact-form',
-    { x: 35, opacity: 0, scale: 0.98 },
+    { y: 22, opacity: 0, scale: 0.985 },
     {
-      x: 0,
+      y: 0,
       opacity: 1,
       scale: 1,
-      duration: 0.65,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
+      duration: 0.55,
+      ease: 'power2.out',
+      force3D: true,
       scrollTrigger: {
         trigger: '#contact',
         start: 'top 92%',
-        toggleActions: 'play none none none'
+        toggleActions: 'play none none reverse'
       }
     }
   );
 
-  // Refresh ScrollTrigger calculations after load
+  // Refresh ScrollTrigger calculations
+  ScrollTrigger.refresh();
+}
+
+// ===== STICKY STACKING PROJECT CARDS WITH BOUNCE & REVERSE SCROLL =====
+let projectStackTriggers = [];
+
+function initProjectStackAnimations() {
+  // Clean up previous project stack triggers before re-binding
+  projectStackTriggers.forEach(t => t && t.kill());
+  projectStackTriggers = [];
+
+  const visibleCards = Array.from(document.querySelectorAll('.project-card:not(.hidden)'));
+  if (visibleCards.length === 0) return;
+
+  // Re-index CSS sticky stacking offsets cleanly for active filter
+  visibleCards.forEach((card, idx) => {
+    card.style.setProperty('--stack-index', String(idx));
+    const inner = card.querySelector('.proj-card-inner');
+    if (inner && typeof gsap !== 'undefined') {
+      gsap.set(inner, { clearProps: 'transform,opacity,filter' });
+    }
+  });
+
+  if (prefersReducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+    return;
+  }
+
+  const stackScrub = lenis ? true : 0.35;
+
+  visibleCards.forEach((card, idx) => {
+    const inner = card.querySelector('.proj-card-inner');
+    if (!inner) return;
+
+    // 1. Elastic Bounce-In Entry (GPU-only transform + opacity, reverses smoothly on backward scroll)
+    const bounceTween = gsap.fromTo(inner,
+      { y: 38, scale: 0.95, opacity: 0.45 },
+      {
+        y: 0,
+        scale: 1,
+        opacity: 1,
+        duration: 0.68,
+        ease: 'back.out(1.6)',
+        force3D: true,
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 92%',
+          toggleActions: 'play none none reverse'
+        }
+      }
+    );
+    if (bounceTween.scrollTrigger) projectStackTriggers.push(bounceTween.scrollTrigger);
+
+    // 2. Scrubbed Stack Depth Compression as next card slides over this one (GPU-only, 1:1 forward & reverse)
+    const nextCard = visibleCards[idx + 1];
+    if (nextCard) {
+      const stackTween = gsap.fromTo(inner,
+        { scale: 1, y: 0, opacity: 1 },
+        {
+          scale: 0.945,
+          y: -8,
+          opacity: 0.84,
+          ease: 'none',
+          force3D: true,
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: nextCard,
+            start: 'top 86%',
+            end: 'top 22%',
+            scrub: stackScrub
+          }
+        }
+      );
+      if (stackTween.scrollTrigger) projectStackTriggers.push(stackTween.scrollTrigger);
+    }
+  });
+
   ScrollTrigger.refresh();
 }
 
@@ -723,15 +976,16 @@ function updateScrollUI() {
   scrollTicking = false;
   const scrollY = window.scrollY || document.documentElement.scrollTop;
   const maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-  const scrolled = maxScroll > 0 ? (scrollY / maxScroll) * 100 : 0;
+  const ratio = maxScroll > 0 ? Math.min(Math.max(scrollY / maxScroll, 0), 1) : 0;
+  const scrolled = ratio * 100;
 
   if (progressBar) progressBar.style.width = scrolled + '%';
   if (btt) btt.classList.toggle('visible', scrollY > 400);
   if (navbar) navbar.classList.toggle('stuck', scrollY > 60);
 
-  let current = '';
+  let current = 'hero';
   for (let i = 0; i < sectionOffsets.length; i++) {
-    if (scrollY >= sectionOffsets[i].top - 140) {
+    if (scrollY >= sectionOffsets[i].top - 160) {
       current = sectionOffsets[i].id;
     }
   }
@@ -758,16 +1012,22 @@ function updateScrollUI() {
   }
 }
 
-window.addEventListener('scroll', () => {
+function scheduleScrollUI() {
   if (!scrollTicking) {
     scrollTicking = true;
     requestAnimationFrame(updateScrollUI);
   }
-}, { passive: true });
+}
+
+window.addEventListener('scroll', scheduleScrollUI, { passive: true });
 
 if (btt) {
   btt.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 0.9 });
+    } else {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
   });
 }
 
@@ -850,13 +1110,13 @@ function applyProjectFilter(filter) {
     const tech = card.dataset.tech || '';
     if (activeProjectFilter === 'all' || tech.includes(activeProjectFilter)) {
       card.classList.remove('hidden');
-      if (typeof gsap !== 'undefined' && !prefersReducedMotion) {
-        gsap.fromTo(card, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' });
-      }
     } else {
       card.classList.add('hidden');
     }
   });
+
+  initProjectStackAnimations();
+  cacheSectionOffsets();
 }
 
 filterBtns.forEach(btn => {
@@ -869,9 +1129,6 @@ filterBtns.forEach(btn => {
 
 document.addEventListener('projects:rendered', () => {
   applyProjectFilter(activeProjectFilter);
-  if (typeof ScrollTrigger !== 'undefined') {
-    ScrollTrigger.refresh();
-  }
 });
 
 // ===== PROJECT MODAL LOGIC =====
